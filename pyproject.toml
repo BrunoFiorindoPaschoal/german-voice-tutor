@@ -1,0 +1,43 @@
+[project]
+name = "tutor"
+version = "1.0.0"
+description = "Tutor de conversação em alemão B2→C1 por voz, com memória entre aulas"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "rich>=13.7",
+    "httpx>=0.27",
+    # Fase 1 — loop de voz. `pipecat-ai` puxa google-genai, silero (onnxruntime),
+    # soxr e pyaudio. Versão FIXA: o spike e todas as verificações de linha
+    # (llm.py:1445, vad_processor.py:69…) são contra este wheel.
+    "pipecat-ai[google,silero,local]==1.7.0",
+    "groq>=0.11",
+    "faster-whisper>=1.2",
+    # Fase 3 — contra-regressões do bloco 2. É o único caminho que expõe o
+    # loopback de WASAPI nesta máquina; o `sounddevice` que já vem com o
+    # pipecat não expõe. Ver `tutor/session/loopback.py`.
+    "soundcard>=0.4.6",
+]
+
+[project.scripts]
+tutor = "tutor.cli.main:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tutor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# `importmode=importlib` mantém o diretório do projeto FORA do sys.path.
+# Sem isto o nltk (dependência transitiva do pipecat, via `match_endofsentence`)
+# aborta a coleta: ele bloqueia importar `regex` quando o cwd está no path,
+# por segurança. É o mesmo motivo do PYTHONSAFEPATH.
+addopts = "--import-mode=importlib"
+pythonpath = []

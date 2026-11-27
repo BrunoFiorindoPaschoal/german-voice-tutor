@@ -1,0 +1,56 @@
+[
+  {
+    "medido_em": "2026-08-05T18:39:12",
+    "session_id": 6,
+    "git_head": "15bb97823422",
+    "chamadas": {
+      "gemini": 38,
+      "groq": 37
+    },
+    "antes": {
+      "evaluations": 37,
+      "asr_transcripts": 74,
+      "asr_divergences": 52,
+      "error_events": 13,
+      "lexical_gaps": 0,
+      "production_events": 17,
+      "production_events_produced": 7,
+      "error_events_por_categoria": {
+        "genus": 6,
+        "kollokation": 2,
+        "lexikalische_luecke": 3,
+        "praepositionalverb": 1,
+        "verbstellung": 1
+      }
+    },
+    "depois": {
+      "evaluations": 37,
+      "asr_transcripts": 74,
+      "asr_divergences": 49,
+      "error_events": 14,
+      "lexical_gaps": 0,
+      "production_events": 17,
+      "production_events_produced": 7,
+      "error_events_por_categoria": {
+        "adjektivdeklination": 2,
+        "genus": 5,
+        "kasus_rektion": 1,
+        "kollokation": 1,
+        "lexikalische_luecke": 2,
+        "modalpartikel": 2,
+        "praepositionalverb": 1
+      }
+    },
+    "delta": {
+      "asr_divergences": [
+        52,
+        49
+      ],
+      "error_events": [
+        13,
+        14
+      ]
+    },
+    "nota": "`temperature=0` não é garantia de determinismo numa API hospedada. Uma rodada só não estabelece variância: ela estabelece a FOTOGRAFIA sob este commit. O delta só é legítimo entre duas rodadas com o MESMO código."
+  }
+]

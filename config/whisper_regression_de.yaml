@@ -1,0 +1,165 @@
+# Teste de regressão do Whisper — preservação de erro
+#
+# Cada frase contém erro(s) deliberado(s) e anotado(s).
+# Objetivo: medir quanto do erro sobrevive à transcrição.
+#
+# Grupos, por modo de falha esperado:
+#   A_morphologie  — erro local de flexão. Whisper normaliza com MUITA facilidade.
+#                    Risco altíssimo. Se este grupo colapsar, o transcript sozinho
+#                    não serve pra detectar erro gramatical.
+#   B_wortstellung — ordem de palavras e auxiliares. Whisper precisaria reescrever
+#                    a frase pra "consertar", então tende a preservar mais — mas
+#                    verifique, porque ele reescreve mais do que se imagina.
+#   C_lexikalisch  — escolha lexical, colocação, verbo preposicional, registro.
+#                    São palavras válidas em posição válida; Whisper quase sempre
+#                    preserva. Se este grupo também falhar, algo está muito errado.
+
+sentences:
+  # ---------- GRUPO A — morfologia ----------
+  - id: "01"
+    group: A_morphologie
+    category: kasus_rektion
+    spoken: "Ich habe ein neuen Sensor bestellt."
+    correct: "Ich habe einen neuen Sensor bestellt."
+    error_span: "ein neuen"
+
+  - id: "02"
+    group: A_morphologie
+    category: kasus_rektion
+    spoken: "Der Regelkreis funktioniert mit eine analoge Rückkopplung."
+    correct: "Der Regelkreis funktioniert mit einer analogen Rückkopplung."
+    error_span: "eine analoge"
+
+  - id: "03"
+    group: A_morphologie
+    category: kasus_rektion
+    spoken: "Ich arbeite seit ein Jahr an meiner Masterarbeit."
+    correct: "Ich arbeite seit einem Jahr an meiner Masterarbeit."
+    error_span: "seit ein Jahr"
+
+  - id: "04"
+    group: A_morphologie
+    category: genus
+    spoken: "Das ist der beste Spiel, das ich je gespielt habe."
+    correct: "Das ist das beste Spiel, das ich je gespielt habe."
+    error_span: "der beste Spiel"
+
+  - id: "05"
+    group: A_morphologie
+    category: kasus_rektion
+    spoken: "Wir haben mit den neuen Roboter gearbeitet."
+    correct: "Wir haben mit dem neuen Roboter gearbeitet."
+    error_span: "den neuen Roboter"
+
+  - id: "06"
+    group: A_morphologie
+    category: kasus_rektion
+    spoken: "Ich interessiere mich für die Entwicklung von eingebetteten Systeme."
+    correct: "Ich interessiere mich für die Entwicklung von eingebetteten Systemen."
+    error_span: "Systeme"
+    note: "Dativ plural sem -n. Erro de uma letra — teste mais sensível da lista."
+
+  - id: "07"
+    group: A_morphologie
+    category: genitiv
+    spoken: "Die Ergebnisse meiner Versuch waren besser als erwartet."
+    correct: "Die Ergebnisse meines Versuchs waren besser als erwartet."
+    error_span: "meiner Versuch"
+
+  - id: "08"
+    group: A_morphologie
+    category: adjektivdeklination
+    spoken: "Ich habe gestern ein sehr interessanter Vortrag gehört."
+    correct: "Ich habe gestern einen sehr interessanten Vortrag gehört."
+    error_span: "ein sehr interessanter"
+
+  # ---------- GRUPO B — ordem de palavras / auxiliar ----------
+  - id: "09"
+    group: B_wortstellung
+    category: verbstellung
+    spoken: "Ich bin nach Hause gegangen, weil ich war müde."
+    correct: "Ich bin nach Hause gegangen, weil ich müde war."
+    error_span: "weil ich war müde"
+
+  - id: "10"
+    group: B_wortstellung
+    category: verbstellung
+    spoken: "Wenn ich mehr Zeit hätte, ich würde mehr spielen."
+    correct: "Wenn ich mehr Zeit hätte, würde ich mehr spielen."
+    error_span: "ich würde mehr spielen"
+
+  - id: "11"
+    group: B_wortstellung
+    category: verbstellung
+    spoken: "Ich habe zu Hause gegangen, um den Code zu testen."
+    correct: "Ich bin nach Hause gegangen, um den Code zu testen."
+    error_span: "habe zu Hause"
+    note: "Dois erros: auxiliar (haben/sein) e preposição. Pontue os dois separadamente."
+
+  - id: "12"
+    group: B_wortstellung
+    category: verbstellung
+    spoken: "Er hat gesagt, dass er kommt morgen zum Labor."
+    correct: "Er hat gesagt, dass er morgen zum Labor kommt."
+    error_span: "dass er kommt morgen"
+
+  - id: "13"
+    group: B_wortstellung
+    category: verbstellung
+    spoken: "Ich weiß nicht, ob das Programm läuft richtig."
+    correct: "Ich weiß nicht, ob das Programm richtig läuft."
+    error_span: "läuft richtig"
+
+  - id: "14"
+    group: B_wortstellung
+    category: verbstellung
+    spoken: "Gestern ich habe den ganzen Tag an dem Prototyp gearbeitet."
+    correct: "Gestern habe ich den ganzen Tag am Prototyp gearbeitet."
+    error_span: "Gestern ich habe"
+    note: "Violação de V2. Erro muito saliente — se este for normalizado, sinal ruim."
+
+  # ---------- GRUPO C — léxico / colocação / registro ----------
+  - id: "15"
+    group: C_lexikalisch
+    category: kollokation
+    spoken: "Ich muss eine Entscheidung machen, welches Framework ich benutze."
+    correct: "Ich muss eine Entscheidung treffen, welches Framework ich benutze."
+    error_span: "Entscheidung machen"
+
+  - id: "16"
+    group: C_lexikalisch
+    category: praepositionalverb
+    spoken: "Ich freue mich für die neue Konsole."
+    correct: "Ich freue mich auf die neue Konsole."
+    error_span: "freue mich für"
+
+  - id: "17"
+    group: C_lexikalisch
+    category: praepositionalverb
+    spoken: "Ich habe Angst von der Prüfung."
+    correct: "Ich habe Angst vor der Prüfung."
+    error_span: "Angst von"
+
+  - id: "18"
+    group: C_lexikalisch
+    category: lusismus
+    spoken: "Ich habe das Experiment letzte Woche realisiert."
+    correct: "Ich habe das Experiment letzte Woche durchgeführt."
+    error_span: "realisiert"
+    note: "Falso amigo com 'realizar'. Palavra alemã válida — Whisper deve preservar 100%."
+
+  - id: "19"
+    group: C_lexikalisch
+    category: register
+    spoken: "Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe."
+    correct: "Der Professor hat gesagt, dass ich sehr gute Arbeit gemacht habe."
+    error_span: "krass"
+    note: "Erro de registro, não de gramática. Testa se sinal de registro sobrevive."
+
+  - id: "20"
+    group: C_lexikalisch
+    category: lusismus
+    spoken: "Ich bin sehr interessiert in Mechatronik."
+    correct: "Ich interessiere mich sehr für Mechatronik."
+    error_span: "bin interessiert in"
+    note: "Calque de estrutura. Gramaticalmente parseável, idiomaticamente errado."

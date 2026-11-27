@@ -1,0 +1,72 @@
+-- `dois_blocos` v8 -> v9 — os dois furos que a rodada r7 do swarm deixou,
+-- consertados FORA do texto do prompt.
+--
+-- CUSTO: se a rodada r8 for a primeira sessao de voz desde o v8, o bump nao
+-- perde comparacao nenhuma (mesmo precedente de 4->5, 5->6, 6->7, 7->8).
+-- `livre` (controle, n=8) NAO sobe.
+--
+-- ---------------------------------------------------------------------------
+-- Por que os dois consertos NAO sao texto de prompt
+-- ---------------------------------------------------------------------------
+-- Os dois furos da r7 quebram por IMPULSO do modelo, nao por pedido do aluno.
+-- A licao das rodadas 1-6 (PROMPT-CHANGELOG.md "Problemas estruturais
+-- conhecidos"): clausula de resistencia conserta regra que quebra sob pedido;
+-- NAO conserta regra que quebra sozinha. Os dois instrumentos que dobram o
+-- modelo de forma confiavel sao a marca literal e a REMOCAO do input que
+-- habilita o comportamento. Nenhum dos dois furos tem candidato de texto novo,
+-- e o projeto proibe uma quarta clausula as cegas.
+--
+-- (1) PORTAO DE `objectives_met` VIRA CODIGO.
+--     `_abbruch_de` descreve o portao em prosa desde o v7 (marca de fim dita +
+--     >= 5 Redebeitraege livres depois). A prosa falhou 3 rodadas: v6 segurou,
+--     v7 falhou r6 (2/2), v8 falhou r7 -- sonda-e chamou a ferramenta ~19 s e
+--     UM Redebeitrag depois de "Mission abgeschlossen.". O modelo julga
+--     "beides erreicht" errado ao vivo; o que ele nao erra e a estrutura
+--     observavel. Agora o handler (`voice/ferramentas.py`) consulta um checador
+--     injetado (`session/aovivo.portao_objectives_met`, amarrado ao coletor
+--     pelo backend, mesmo idioma de `sinais`) e RECUSA a chamada prematura --
+--     nada relatado, tela nao apita, `objetivos_relatados` continua falso, o
+--     modelo recebe uma nota mandando seguir. Quando o portao abrir ele chama
+--     de novo. A prosa fica (contexto util). NAO e veredito de producao nem de
+--     erro (D-2/D-3 proibem julgar "ele produziu o alvo?", nao contar turnos
+--     nem casar uma string que a tutora foi mandada dizer). O mecanismo do
+--     bloco 25 (a tutora nunca encerra) ja segurava na r7 e nao muda.
+--     Testes: tests/test_objectives_met_portao.py.
+--
+-- (2) FATO `provisorio` VIRA PERGUNTA -- `migrations/0065` (coluna `frage_de`).
+--     C-F4-6: provisorio se pergunta, confirmado se afirma. r7 mediu a tutora
+--     afirmando fato provisorio real como certo, n=2 (sonda-d id 16
+--     Olympiapark, sonda-e id 7 Werkstudentenstelle, os dois conferidos contra
+--     `bruno_facts`). A prosa "du behauptest davon nichts" estava la desde o
+--     v5; o modelo repetia a frase afirmativa que `_gedaechtnis_de` entregava
+--     pronta na lista. v9 tira a frase da vista: para provisorios, a linha e
+--     `frage_de` (a mesma informacao como pergunta aberta, vinda da extracao --
+--     `extract.INSTRUCAO` ganhou a regra), com fallback para `fact_de` quando
+--     NULL. Confirmados seguem com `fact_de`, que e o que a tutora AFIRMA. A
+--     prosa fica como cinto-e-suspensorio. E o analogo direto da Saida 1 do
+--     vazamento de alvo (remover a forma de superficie do prompt). Backfill
+--     dos 7 fatos que ja existem: scripts/backfill_frage_de.py (dry-run e o
+--     default). Testes: tests/test_metode_v9.py, tests/test_memoria.py.
+--
+-- NAO ENTROU no v9, e por que:
+--   - Item 2 do v8 (marca "Verstaendnisfrage:", 0/8 r6 -> 2/8 r7): o changelog
+--     ja previu -- "se falhar, e da familia 1/2 (impulso, sem via de texto)".
+--     Parte das 5/8 quebras da r7 e a tutora inferir sentido recuperavel, que
+--     a regra-irma FORMFEHLER BLOCKIEREN ... NICHT AUTOMATISCH manda fazer.
+--     Refino de medicao para a r8, nao texto.
+--   - "Hoechstens EINE Rueckfrage" (r1 2,14 -> r6 2,48 -> r7 2,00): "nao se
+--     mexe sem uma ideia nova". Nao ha ideia nova.
+--   - Item 1 do v8 (recast revertido, 2/3 na r7): precisa de mais n, nao de
+--     mais texto -- a r8 da o n.
+--   - Vazamento de alvo Saida 1: so uma sessao REAL de voz mede o risco dela
+--     (a elicitacao pode piorar), nunca o swarm -- fica separada.
+--
+-- MUDA DE SCHEMA: sim, `migrations/0065` (coluna `frage_de`). E a primeira vez
+-- num bump desde o v4 -- os bumps 5-8 fecharam com "Nenhuma mudanca de
+-- schema". A diferenca: aqui o input que habilita o furo E o dado (a frase
+-- afirmativa), e tira-lo da vista exige que o dado interrogativo exista.
+
+INSERT INTO formato_versoes (formato, versao, mudou, desde) VALUES
+('dois_blocos', 9,
+ 'Fase 7: os dois furos que a rodada r7 do swarm deixou como candidatos, consertados FORA do texto do prompt porque os dois quebram por impulso do modelo (nao por pedido do aluno) e texto contra impulso ja se esgotou noutras regras. (1) O portao de objectives_met vira CODIGO: o handler em voice/ferramentas.py consulta session/aovivo.portao_objectives_met (marca de fim dita + >= 5 Redebeitraege livres do aluno depois, injetado como sinais) e RECUSA a chamada prematura -- nada relatado, tela nao apita, objetivos_relatados continua falso, o modelo recebe nota mandando seguir. A prosa do portao em _abbruch_de fica. A prosa sozinha falhou 3 rodadas: v6 segurou, v7 falhou r6 2/2, v8 falhou r7 (sonda-e chamou ~19s e UM Redebeitrag depois de Mission abgeschlossen). Nao e veredito de producao nem de erro -- so estrutura observavel, o que o modelo nao erra. Mecanismo do bloco 25 (a tutora nunca encerra) nao muda. (2) Fato provisorio vira PERGUNTA: migrations/0065 acrescenta a coluna frage_de a bruno_facts, e _gedaechtnis_de mostra frage_de no lugar do Aussagesatz para provisorios (fallback para fact_de quando NULL). Tira da vista do modelo a frase afirmativa que ele repetia -- r7 mediu isso n=2 (sonda-d Olympiapark id 16, sonda-e Werkstudentenstelle id 7, conferidos). Confirmados seguem com fact_de. extract.INSTRUCAO ganha a regra para os fatos novos; scripts/backfill_frage_de.py preenche os 7 que existem (dry-run e o default). Analogo direto da Saida 1 do vazamento de alvo. PRIMEIRA mudanca de schema num bump desde o v4. NAO entrou: marca Verstaendnisfrage (impulso, sem via de texto -- refino de medicao para r8); Hoechstens EINE Rueckfrage (sem ideia nova); recast revertido (precisa de n, nao de texto); vazamento de alvo Saida 1 (so sessao real mede). Se a r8 for a 1a sessao de voz desde o v8 o bump nao perde comparacao. livre nao sobe.',
+ date('now'));

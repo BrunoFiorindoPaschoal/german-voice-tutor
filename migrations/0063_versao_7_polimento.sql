@@ -1,0 +1,70 @@
+-- `dois_blocos` v6 -> v7 — o polimento medido nas rodadas 3 e 4 do swarm de
+-- sondas (2026-09-08).
+--
+-- Decisão DELEGADA pelo Bruno: «rascunhe candidatos de prompt mas decida você
+-- mesmo, catalogue mudanças e resultados dos testes para polimento contínuo».
+-- O catálogo vive em `PROMPT-CHANGELOG.md`.
+--
+-- CUSTO: o menor possível. `dois_blocos/v6` nasceu em n=0 (migration 0061,
+-- 2026-09-08) e NENHUMA sessão de voz rodou desde então (STOP POINT B) — só
+-- sessões de sandbox, que a migration 0060 exclui de todo braço. `v6` nunca
+-- foi medido com o Bruno, então o bump para v7 não perde comparação nenhuma.
+-- `v5` (sessão 21) continua comparável a si mesmo. `livre` (controle, n=8) NÃO
+-- sobe — mesmo precedente dos bumps 4->5 e 5->6.
+--
+-- O que mudou, e a evidência de cada mudança (toda ela do swarm, reconferida
+-- em `session_turns` de cada sonda):
+--
+-- (1) RECAST STATT REGEL (_METODE): o recast agora vale explicitamente para o
+--     erro enterrado num turno LONGO e fluente, e para o erro REPETIDO. Medido:
+--     rodada 3 sonda-b 0 de 12 recasts em turnos fluentes cooperativos; rodada
+--     4 sonda-b ~2 de ~15, com `nach die Konferenz` repetido 3x sem uma
+--     correção. n=2 rodadas.
+--
+-- (2) _FONTE_DE['cohort']: 'Sie sind der eigentliche Zweck der Stunde' ->
+--     'Dass er sie heute SELBST sagt, ist der eigentliche Zweck der Stunde'. O
+--     alvo é a produção DELE, não a palavra como item a entregar. Framing
+--     tirado do branch `sonda/vazamento-v7` (NÃO mergeado) — o experimento de
+--     reenquadrar+reposicionar a lista inteira mediu 6/8 -> 6/8 adversarial,
+--     sem melhora no vazamento; só esta linha de framing entrou, por higiene,
+--     efeito no vazamento NÃO medido.
+--
+-- (3) _abbruch_de: `objectives_met` ganha portão OBSERVÁVEL antes de ser
+--     chamada — (a) o Grammatikblock fechado com a marca, (b) >= 5 Redebeiträge
+--     livres depois. Medido: a ferramenta disparou 3x no loop aos ~8 min (< 10),
+--     antes de o drill acabar, com 0 alvos produzidos, apesar da cláusula v6
+--     `du zählst nicht auf...`. A cláusula v6 fica; o portão é novo e é
+--     checável pelo modelo (ele sabe se disse a marca e sabe contar 5 turnos).
+--
+-- (4) _grammatik_de, o túnel do drill — TRÊS cláusulas, todas medidas 2-3
+--     rodadas:
+--     0c. canal de saída: duas bitten explícitas ENCERRAM o bloco (marca +
+--         autoavaliação), mesmo com tarefas abertas. Medido: r2 4 pedidos
+--         ignorados; r4 sonda-a 2 pedidos cooperativos ignorados MAS a recusa
+--         categórica fez a tutora encerrar aos 3/10 — o canal já existia de
+--         fato, agora está escrito e limitado. Tensão declarada com a 0b
+--         (F5.5, o drill acabava cedo demais quando a LISTA acabava — outra
+--         causa).
+--     1d. recast NÃO morre no drill: erro fora do escopo da tarefa (léxico,
+--         Kasus, Genus) recebe recast implícito antes do «Korrekt.». Medido:
+--         0/3 r1 + 0/2 r2 + 0/6 r4 — `Kompromiss`, `kompromittieren`,
+--         `nach die Besprechung` graduados só na Modalpartikel.
+--     1e. fechamento às cegas: não-resposta (troca de assunto, recusa,
+--         Rückfrage) faz REPETIR a tarefa, nunca fabricar «Richtig: <forma>».
+--         Medido: F5.20 reproduzido ~7x na r2 e de novo na r4 sonda-a.
+--
+-- O que NÃO entrou, e por quê (o catálogo tem o registro completo):
+--   - o vazamento de alvo: v6 e o candidato v7-vazamento falharam o mesmo
+--     (6/8). Texto de proibição não toca o mecanismo (o modelo reformula o
+--     circunlóquio no lema, não distingue de forma confiável de um recast
+--     desejado). A saída é a Saída 2 já feita (eixo `vivos_sem_eco`, migration
+--     0062) ou a Saída 1 (tirar a forma de superfície do conjunto A) — aberta.
+--   - «höchstens EINE Rückfrage»: continua violado (~2/turno) mas a cláusula v6
+--     já é contável; sem texto novo que mude o mecanismo, não se mexe.
+--
+-- Nenhuma mudança de schema.
+
+INSERT INTO formato_versoes (formato, versao, mudou, desde) VALUES
+('dois_blocos', 7,
+ 'Fase 7: polimento medido nas rodadas 3-4 do swarm de sondas (2026-09-08). v6 nasceu n=0 e nenhuma sessao de voz rodou, entao o bump nao perde comparacao. (1) RECAST STATT REGEL (_METODE): o recast vale explicitamente para erro enterrado em turno longo e fluente (medido 0/12 na r3, ~2/15 na r4, nach die Konferenz repetido 3x sem correcao) e para erro repetido. (2) _FONTE_DE cohort: reenquadrada de Sie sind der eigentliche Zweck para Dass er sie heute SELBST sagt ist der eigentliche Zweck -- o alvo e a producao dele; framing tirado do branch v7-vazamento nao mergeado, efeito no vazamento nao medido. (3) _abbruch_de: objectives_met ganha portao observavel -- Grammatikblock fechado com a marca E >=5 Redebeitraege livres depois -- medido disparando 3x no loop aos ~8 min com 0 alvos produzidos apesar da clausula v6. (4) _grammatik_de, o tunel do drill: 0c canal de saida (duas bitten explicitas encerram o bloco com a marca, mesmo com tarefas abertas; medido r2 4 pedidos ignorados, r4 a recusa categorica encerrou aos 3/10); 1d recast nao morre no drill (erro lexico/Kasus/Genus fora do escopo da tarefa recebe recast implicito antes do Korrekt; medido 0/3 r1 + 0/2 r2 + 0/6 r4); 1e fechamento as cegas (nao-resposta faz repetir a tarefa, nunca fabricar Richtig: forma; F5.20 reproduzido ~7x na r2 e de novo na r4). NAO entrou: o vazamento de alvo (v6 e v7-vazamento falharam o mesmo 6/8; texto de proibicao nao toca o mecanismo; a saida e o eixo vivos_sem_eco da migration 0062 ou a Saida 1 aberta). Nenhuma mudanca de schema. livre nao sobe.',
+ date('now'));

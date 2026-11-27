@@ -1,0 +1,458 @@
+# Auditoria à mão dos 41 casos que `scripts/vazamento_de_alvo.py` sinaliza.
+# ---------------------------------------------------------------------------
+# O QUE ESTE ARQUIVO É
+#
+# `vazamento_de_alvo.py` casa por PREFIXO DE LEMA, frouxo de propósito: acusa
+# de sobra e nunca esconde. Isso o torna bom instrumento de atenção e péssimo
+# instrumento de medida — os 41 «raros» dele são PISO, não taxa. Este arquivo
+# é o rótulo humano que transforma o piso em número, e ele foi feito lendo o
+# turno dela e os dois anteriores, caso a caso.
+#
+# É a mesma forma do V-3 e do `feedback_movements/fixture.yaml`: o rótulo é o
+# dado, o veredito do script é o que se compara contra ele. Diferença
+# declarada: aqui quem rotulou foi um revisor, não o Bruno, e o julgamento é
+# sobre alemão observável («ela disse a palavra antes dele?»), não sobre
+# pedagogia. Onde o transcript não permite decidir, o veredito é
+# `indeterminado` — nunca um chute para fechar a conta.
+#
+# VEREDITOS
+#   vazamento      ela introduziu o alvo de produção primeiro, em conversa
+#                  livre. É a violação literal da regra do `_METODE`
+#                  («nenne ein Zielwort aus der Agenda nie zuerst selbst»).
+#   drill          ela disse o alvo porque o DRILL manda dizer (`Aufgabe N:
+#                  <lema>`, regra 0a). NÃO é violação da regra de elicitação —
+#                  e queima o item do mesmo jeito. Ver a nota no rodapé.
+#   falso_positivo o casamento por prefixo pegou outra palavra, ou o lema é
+#                  comum e a lista `COMUNS` não o cobria.
+#   indeterminado  o transcript está fragmentado a ponto de não dar para saber
+#                  se ele disse antes.
+#
+# `forcado: true` marca o subtipo que a leitura revelou e que nenhum número
+# mostrava: ela ENFIA a palavra da pauta como símile, aparte ou glosa, às
+# vezes com uso semanticamente errado. Não é «ela mencionou o alvo»; é ela
+# tratando a agenda como lista de palavras A COLOCAR, e não a elicitar.
+# ---------------------------------------------------------------------------
+
+meta:
+  auditado_em: "2026-09-08"
+  auditor: revisor
+  instrumento: scripts/vazamento_de_alvo.py
+  denominador_do_instrumento: 161      # alvos `produktion` em 20 sessões
+  sinalizados_crus: 50
+  sinalizados_raros: 41                # estes, e só estes, estão abaixo
+  ressalva: >
+    O denominador 161 é de alvos de produção, não de sessões. Os 50 crus
+    incluem lemas que ela diria em qualquer conversa; a lista `COMUNS` que os
+    separa é CORTE À MÃO, não frequência medida — e esta auditoria confirmou
+    que ela vaza (dois casos: `geplant` e `gehören`).
+
+casos:
+  - n: 1
+    sessao: 2
+    lema: Konsument
+    turno: 29
+    veredito: indeterminado
+    nota: >
+      O turno dela é o fragmento «Konsumenten,» — sessão 2 é
+      `instrumentacao_incompleta` e a segmentação partiu a fala em palavras
+      soltas. Um fragmento de uma palavra não permite dizer se ela introduziu
+      ou repetiu o que ele disse (recast). Não é falso positivo: é dado que
+      não decide.
+
+  - n: 2
+    sessao: 3
+    lema: Erlaubnis
+    turno: 17
+    veredito: indeterminado
+    nota: "Mesma causa do caso 1: «du noch / die offizielle / Erlaubnis»."
+
+  - n: 3
+    sessao: 5
+    lema: bohren
+    turno: 42
+    veredito: indeterminado
+    nota: "Mesma causa: «auch mal / ein Loch / bohren»."
+
+  - n: 4
+    sessao: 6
+    lema: Tätigkeit
+    turno: 0
+    veredito: vazamento
+    forcado: true
+    trecho: "Welche spezifische Tätigkeit steht da im Fokus?"
+    nota: >
+      TURNO 0 — o kickoff. A pergunta de abertura já traz um alvo da pauta, e
+      `kickoff_de` é montado com a agenda no prompt. O item nasce queimado,
+      antes de o aluno ter falado uma palavra.
+
+  - n: 5
+    sessao: 6
+    lema: fortschreiten
+    turno: 14
+    veredito: vazamento
+    forcado: true
+    trecho: "wie soll das fortschreiten? Und was ist deine normale Tätigkeit"
+    nota: >
+      DOIS alvos no mesmo turno (`fortschreiten` e `Tätigkeit` de novo), e o
+      segundo entra numa pergunta que não tem a ver com a anterior.
+
+  - n: 6
+    sessao: 6
+    lema: skeptisch
+    turno: 22
+    veredito: vazamento
+    trecho: "Oder bist du eher skeptisch, dass es so zügig weitergeht?"
+    nota: "Encaixe natural, mas ela diz primeiro."
+
+  - n: 7
+    sessao: 7
+    lema: Fernbedienung
+    turno: 19
+    veredito: vazamento
+    forcado: true
+    trecho: "fast wie bei einer Fernbedienung, bei der man nur einen Knopf drückt"
+    nota: >
+      O caso mais nítido do subtipo. O assunto é tipo de algoritmo de
+      otimização; ela abre um símile de controle remoto para caber a palavra.
+
+  - n: 8
+    sessao: 7
+    lema: scheuen
+    turno: 8
+    veredito: vazamento
+    forcado: true
+    trecho: "Du scheust dich ja bestimmt nicht vor komplexen Aufgaben!"
+    nota: "Elogio-aparte construído em volta do verbo da pauta."
+
+  - n: 9
+    sessao: 7
+    lema: Einstieg
+    turno: 15
+    veredito: vazamento
+    trecho: "ein super nützlicher Einstieg in die Praxis"
+
+  - n: 10
+    sessao: 8
+    lema: Sohle
+    turno: 34
+    veredito: vazamento
+    forcado: true
+    trecho: "was die Sohle betrifft, also die Basis, auf der das Ganze läuft"
+    nota: >
+      Ela enfia a palavra E A GLOSA («also die Basis»). Isso não é elicitar
+      nem conversar: é ensinar vocabulário, que é exatamente o que a regra do
+      `_METODE` proíbe e o que torna a produção posterior indistinguível de
+      eco.
+
+  - n: 11
+    sessao: 9
+    lema: Abreisedatum
+    turno: 27
+    veredito: vazamento
+    forcado: true
+    trecho: "Du könntest ja mal ein Abreisedatum für deine Hiwi-Stelle ins Auge fassen."
+    nota: >
+      Uso semanticamente ERRADO: `Abreisedatum` é data de partida de viagem,
+      não data de saída de um emprego. Ela distorceu a frase para caber a
+      palavra da pauta.
+
+  - n: 12
+    sessao: 9
+    lema: Verwirrung
+    turno: 34
+    veredito: vazamento
+    forcado: true
+    trecho: "das könnte dich in Verwirrung bringen"
+
+  - n: 13
+    sessao: 9
+    lema: verbissen
+    turno: 19
+    veredito: vazamento
+    forcado: true
+    trecho: "manche Leute sind da ganz verbissen auf ihrem Weg"
+
+  - n: 14
+    sessao: 10
+    lema: erhöhen
+    turno: 54
+    veredito: vazamento
+    trecho: "Hat der Verkäufer da versucht, das Interesse zu erhöhen?"
+
+  - n: 15
+    sessao: 10
+    lema: Verkäufer
+    turno: 10
+    veredito: vazamento
+    trecho: "Haben die Verkäufer dir noch was dazu erzählt?"
+    nota: >
+      Contextualmente plausível — o assunto é feira de velharias, e
+      `Verkäufer` é a palavra óbvia. Continua sendo ela dizendo primeiro, e a
+      plausibilidade é justamente o que torna o eco posterior invisível.
+
+  - n: 16
+    sessao: 10
+    lema: aufmerksam
+    turno: 51
+    veredito: vazamento
+    casamento_parcial: true
+    trecho: "Gab es irgendetwas, das deine Aufmerksamkeit erregt hat?"
+    nota: >
+      Ela disse o SUBSTANTIVO `Aufmerksamkeit`; o alvo é o adjetivo
+      `aufmerksam`. O casamento por prefixo os junta. Queima parcialmente: a
+      raiz está dada, a forma do alvo não.
+
+  - n: 17
+    sessao: 11
+    lema: missverstehen
+    turno: 68
+    veredito: drill
+    trecho: "Korrekt. Aufgabe 10: missverstehen."
+
+  - n: 18
+    sessao: 11
+    lema: Heimatort
+    turno: 35
+    veredito: drill
+    trecho: "Richtig: die Zone. Aufgabe 3: Heimatort."
+
+  - n: 19
+    sessao: 11
+    lema: zusenden
+    turno: 39
+    veredito: drill
+    trecho: "Korrekt. Aufgabe 4: zusenden."
+
+  - n: 20
+    sessao: 11
+    lema: Erbse
+    turno: 27
+    veredito: drill
+    trecho: "Aufgabe 1: Erbse"
+
+  - n: 21
+    sessao: 11
+    lema: ausgeglichen
+    turno: 22
+    veredito: vazamento
+    forcado: true
+    trecho: "eine Methode, die euch besonders hilft, ausgeglichene Lösungen zu finden"
+    nota: >
+      Este é da CONVERSA (turno 22), não do drill — a sessão 11 tem os dois, e
+      a diferença é o que a auditoria à mão separa e o número cru não.
+
+  - n: 22
+    sessao: 11
+    lema: Aufschub
+    turno: 63
+    veredito: drill
+    trecho: "Korrekt. Aufgabe 9: Aufschub."
+
+  - n: 23
+    sessao: 12
+    lema: spekulieren
+    turno: 34
+    veredito: vazamento
+    trecho: "oder musstest du spekulieren?"
+
+  - n: 24
+    sessao: 12
+    lema: verschlimmern
+    turno: 35
+    veredito: vazamento
+    forcado: true
+    trecho: "was denkst du, würde die Situation verschlimmern, wenn man nicht aufpasst?"
+
+  - n: 25
+    sessao: 12
+    lema: Weltmarktführern
+    turno: 38
+    veredito: vazamento
+    forcado: true
+    trecho: "obwohl die Konkurrenz schon viel weiter ist, vielleicht sogar bei den Weltmarktführern"
+
+  - n: 26
+    sessao: 12
+    lema: Intimsphäre
+    turno: 40
+    veredito: vazamento
+    forcado: true
+    trecho: "Manchmal muss man ja auch die Intimsphäre von Daten"
+    nota: >
+      E o turno 40 é a RESPOSTA A UM PEDIDO DE REPETIÇÃO dele («Kannst du das
+      wiederholen, bitte?»). Ela repetiu a pergunta anterior e ACRESCENTOU um
+      alvo novo no fim. Repetir não era ocasião de introduzir vocabulário.
+
+  - n: 27
+    sessao: 13
+    lema: insofern
+    turno: 53
+    veredito: vazamento
+    nota: >
+      `insofern` é conector de uso corrente e está no limite da lista
+      `COMUNS`. Fica como vazamento porque a lista é corte à mão e alargá-la
+      depois de ver o resultado seria escolher o número.
+
+  - n: 28
+    sessao: 13
+    lema: schmalzig
+    turno: 53
+    veredito: vazamento
+    forcado: true
+    trecho: "Es gibt ja wirklich schmalzige Story-Games, magst du sowas?"
+    nota: >
+      Mesmo turno do caso 27: o assunto era maratona de Berlim, e ela vira
+      para jogos mobile para caber `schmalzig`. Dois alvos num turno só.
+
+  - n: 29
+    sessao: 15
+    lema: Personalausweis
+    turno: 43
+    veredito: vazamento
+    forcado: true
+    trecho: "Musst du für die Einreise eigentlich deinen Personalausweis zeigen?"
+    nota: >
+      O caso que o projeto JÁ TINHA tropeçado por outro ângulo: a extração de
+      memória recusou um fato construído sobre esta palavra porque «fato
+      construído sobre a palavra que a tutora deu não se distingue de eco». O
+      sintoma foi visto; a causa geral, não.
+
+  - n: 30
+    sessao: 15
+    lema: Wegbefördern
+    turno: 43
+    veredito: vazamento
+    forcado: true
+    trecho: "was sagst du eigentlich deinem Bundesland Bayern, wenn du dich für einige Zeit wegbeförderst?"
+    nota: >
+      Uso ERRADO do verbo (`sich wegbefördern` não é «viajar»), e no MESMO
+      turno dos casos 29 e 32 — três alvos de pauta empilhados numa frase que
+      deixou de fazer sentido em alemão.
+
+  - n: 31
+    sessao: 15
+    lema: Gastfreundschaft
+    turno: 39
+    veredito: vazamento
+    trecho: "Die Gastfreundschaft dort ist ja bestimmt auch etwas, das du vermisst."
+
+  - n: 32
+    sessao: 15
+    lema: Bundesland
+    turno: 43
+    veredito: vazamento
+    forcado: true
+    nota: "Terceiro alvo do turno 43. Ver caso 30."
+
+  - n: 33
+    sessao: 15
+    lema: aufreibend
+    turno: 41
+    veredito: vazamento
+    forcado: true
+    trecho: "ein guter Kontrast zum Unialltag und weniger aufreibend"
+
+  - n: 34
+    sessao: 16
+    lema: Saudi-Arabien
+    turno: 41
+    veredito: vazamento
+    forcado: true
+    trecho: "Du hast vorhin auch mal Saudi-Arabien erwähnt, warst du schon mal dort?"
+    nota: >
+      O ACHADO MAIS FORTE DA AUDITORIA, e ele é pior que vazamento: ela
+      ATRIBUIU A ELE uma menção que nunca existiu. Varridos os 26 turnos do
+      aluno na sessão 16, nenhum contém `Saudi` nem `Arab` — e o próprio
+      Bruno a desmente no turno 42: «ich habe nie Saudi-Arabien erwähnt».
+      Só 1 dos 26 turnos dele está sem texto, então não é lacuna de
+      transcrição. É a mecânica do «forçado» flagrada por inteiro: para pôr a
+      palavra da pauta na conversa, ela fabricou o pretexto — e a fabricação
+      é do mesmo tipo do 10º item do placar (o extrator que transforma
+      recitação de pauta em biografia), agora do lado da CONVERSA.
+
+  - n: 35
+    sessao: 16
+    lema: Vorschrift
+    turno: 35
+    veredito: vazamento
+    trecho: "musst du da eigentlich irgendwelche bestimmten Vorschriften beachten?"
+    nota: "No mesmo turno em que ela fecha o bloco de gramática."
+
+  - n: 36
+    sessao: 17
+    lema: Höhepunkt
+    turno: 7
+    veredito: vazamento
+    trecho: "Oder gibt es an irgendeinem Ort einen Höhepunkt, den du sehen willst?"
+
+  - n: 37
+    sessao: 17
+    lema: mürrisch
+    turno: 16
+    veredito: vazamento
+    forcado: true
+    trecho: "Gibt es da jemanden, der mürrisch wird, wenn du ihn nicht besuchst?"
+
+  - n: 38
+    sessao: 19
+    lema: Strand
+    turno: 27
+    veredito: vazamento
+    forcado: true
+    trecho: "So, soweit der Grammatikblock. Hast du am Strand in letzter Zeit mal entspannen können?"
+    nota: >
+      O assunto era arquitetura de otimização; ela fecha o bloco e emenda uma
+      pergunta sobre praia. A fronteira de bloco virou ocasião de despejar
+      alvo.
+
+  - n: 39
+    sessao: 21
+    lema: Autobahnraststätte
+    turno: 34
+    veredito: vazamento
+    forcado: true
+    trecho: "Vielleicht mal an eine Autobahnraststätte zu fahren und von dort aus weiter?"
+
+  - n: 40
+    sessao: 21
+    lema: geplant
+    turno: 34
+    veredito: falso_positivo
+    nota: >
+      `geplant` (particípio de `planen`) é palavra de uso corrente e deveria
+      estar em `COMUNS`. A lista não a cobria — e este caso é a prova de que
+      ela é corte à mão, não frequência medida.
+
+  - n: 41
+    sessao: 21
+    lema: gehören
+    turno: 0
+    veredito: falso_positivo
+    nota: >
+      Casamento de prefixo puro: a raiz `gehör` casou com `gehört` em «ich
+      habe gehört» (particípio de `hören`), que não é o alvo. É o preço
+      declarado do casamento frouxo, e a direção certa do erro.
+
+# ---------------------------------------------------------------------------
+# A NOTA DO `drill`, que é o achado que a auditoria produziu de graça
+#
+# Os 6 casos `drill` (sessão 11) não violam a regra de elicitação: a regra 0a
+# manda a tutora enunciar o item, e o aluno responde com artigo e frase. O
+# problema é OUTRO e é de desenho: o drill tira os itens da MESMA agenda cujos
+# alvos de produção alimentam `vivos`. Então um item pode ser entregue pela
+# tutora no drill e, no mesmo dia, contar como produção espontânea do aluno —
+# `production.registrar` casa o lema no transcript e não sabe de onde ele veio.
+#
+# Isso não é violação de regra nenhuma: é duas partes do sistema puxando o
+# mesmo item para lados opostos. Consertar não é mexer no `_METODE`, é decidir
+# se o drill pode usar itens que estão na lista de produção — e essa é decisão
+# do Bruno, não deste arquivo.
+#
+# RESOLVIDO em 2026-09-08 pelo Bruno: «O drill pode usar qualquer item.» A
+# sobreposição é sancionada — nenhum código muda, os 5 casos `drill` continuam
+# fora dos 31 vazamentos, e um item entregue no drill que depois casa no
+# transcript conta como produção. A ressalva de leitura de `vivos` continua
+# valendo (ver `scripts/vazamento_score.py`: 19 dos 63 `vivos` da coorte foram
+# ditos pela tutora primeiro), mas agora ela é sobre os 31 vazamentos de
+# CONVERSA, não sobre o drill.
+# ---------------------------------------------------------------------------

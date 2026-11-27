@@ -1,0 +1,665 @@
+# Fixture de alucinação do ASR — sessão 6, 37 segmentos
+#
+# PREENCHA OUVINDO O CLIPE. Não preencha lendo o texto.
+#
+#     .venv\Scripts\python scripts\v3_label.py --session 6
+#
+# O comando é retomável: ele pula o que já tem `rotulo` e continua de onde parou.
+#
+# São DOIS rótulos por segmento, um por engine, porque os dois filtros
+# candidatos julgam engines diferentes: `avg_logprob` é estatística da C2,
+# `pal/s` alto é sintoma da C4. Você ouve o clipe uma vez e julga os dois textos.
+#
+#   rotulo_c2 / rotulo_c4:
+#            fala_real   — o texto daquela engine corresponde ao que você ouve
+#            alucinacao  — o texto é invenção: eco do prompt, "Vielen Dank",
+#                          legenda fantasma, fala que não está lá
+#            parcial     — parte corresponde, parte é invenção
+#   duvida:  true — quando VOCÊ ficaria em dúvida. Ambíguo anotado vale mais que
+#                   um chute: é o denominador que impede a precisão de parecer
+#                   melhor do que é.
+#   nota:    texto livre, opcional
+#
+# Os campos com `_` na frente são CONFERÊNCIA: `avg_logprob`, `pal/s` e o que o
+# filtro atual marcou. O `v3_label.py` só os mostra DEPOIS de gravar seu rótulo.
+# Se você abrir este arquivo à mão para anotar, não os leia antes — a anotação
+# vira concordância com o filtro, e aí a precisão medida é circular.
+#
+# Sem esta fixture anotada, nenhuma heurística nova entra (C-9). O filtro atual
+# fica como está e o teto fica documentado como dívida aberta.
+
+sessao: 6
+gerado_em: "2026-08-06T09:52:30"
+commit: "245e351"
+limiar_avg_logprob_vigente: -1.21
+n_segmentos: 37
+segmentos:
+
+  - seg: 1
+    audio: "data/sessions/00006/segments/seg001.wav"
+    c2_texto: "Ich habe eigentlich keinen Abschluss, Marvin. Ich weiß nicht."
+    c4_texto: "Ich habe eigentlich keine Ausschluss morgen, ich weiß"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 8.66
+    _pal_c2: 9
+    _pal_c4: 8
+    _pal_s_c2: 1.04
+    _pal_s_c4: 0.92
+    _avg_logprob: -0.288
+    _marcado_pelo_filtro: false
+
+  - seg: 2
+    audio: "data/sessions/00006/segments/seg002.wav"
+    c2_texto: "Das ist eigentlich komisch, aber ich arbeite gerade"
+    c4_texto: "Und äh das ist eigentlich komisch, aber ich arbeite gerade"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 10.66
+    _pal_c2: 8
+    _pal_c4: 10
+    _pal_s_c2: 0.75
+    _pal_s_c4: 0.94
+    _avg_logprob: -0.149
+    _marcado_pelo_filtro: false
+
+  - seg: 3
+    audio: "data/sessions/00006/segments/seg003.wav"
+    c2_texto: "äh ähm, dir. Ich, äh, ich, ich mache eigentlich"
+    c4_texto: "ähm dann dir ich ich ich mache eigentlich"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 7.90
+    _pal_c2: 9
+    _pal_c4: 8
+    _pal_s_c2: 1.14
+    _pal_s_c4: 1.01
+    _avg_logprob: -0.448
+    _marcado_pelo_filtro: false
+
+  - seg: 4
+    audio: "data/sessions/00006/segments/seg004.wav"
+    c2_texto: "gerade eine deute Struktur"
+    c4_texto: "Gehalt eine deutlich Struktur."
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 4.40
+    _pal_c2: 4
+    _pal_c4: 4
+    _pal_s_c2: 0.91
+    _pal_s_c4: 0.91
+    _avg_logprob: -0.794
+    _marcado_pelo_filtro: false
+
+  - seg: 5
+    audio: "data/sessions/00006/segments/seg005.wav"
+    c2_texto: "Körgiere Häsitationen."
+    c4_texto: "Also ich habe eine Tätigkeit gemacht, ähm die war ziemlich kaputt, aber ich habe den Streich gesehen und es war dadurch klar."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.90
+    _pal_c2: 2
+    _pal_c4: 22
+    _pal_s_c2: 0.69
+    _pal_s_c4: 7.58
+    _avg_logprob: -1.308
+    _marcado_pelo_filtro: true
+
+  - seg: 6
+    audio: "data/sessions/00006/segments/seg006.wav"
+    c2_texto: "Vielen Dank."
+    c4_texto: "ähm ich war in Ägypten und die Uhr war kaputt"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 4.68
+    _pal_c2: 2
+    _pal_c4: 10
+    _pal_s_c2: 0.43
+    _pal_s_c4: 2.14
+    _avg_logprob: -0.930
+    _marcado_pelo_filtro: false
+
+  - seg: 8
+    audio: "data/sessions/00006/segments/seg008.wav"
+    c2_texto: "Ich hoffe, dass du mich"
+    c4_texto: "glaube dass du mich"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 3.86
+    _pal_c2: 5
+    _pal_c4: 4
+    _pal_s_c2: 1.30
+    _pal_s_c4: 1.04
+    _avg_logprob: -0.519
+    _marcado_pelo_filtro: false
+
+  - seg: 9
+    audio: "data/sessions/00006/segments/seg009.wav"
+    c2_texto: "Nichts eigentlich, äh, festverstanden, äh, hast. Ich, ich habe gesagt, dass, ja,"
+    c4_texto: "nicht eigentlich feschtend hast ich ich habe gesagt, dass"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 10.88
+    _pal_c2: 12
+    _pal_c4: 9
+    _pal_s_c2: 1.10
+    _pal_s_c4: 0.83
+    _avg_logprob: -0.376
+    _marcado_pelo_filtro: false
+
+  - seg: 10
+    audio: "data/sessions/00006/segments/seg010.wav"
+    c2_texto: "Ich eine, äh, Kunstlicht,"
+    c4_texto: "Ich habe eine ähm kunstlich"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.62
+    _pal_c2: 4
+    _pal_c4: 5
+    _pal_s_c2: 1.53
+    _pal_s_c4: 1.91
+    _avg_logprob: -0.420
+    _marcado_pelo_filtro: false
+
+  - seg: 11
+    audio: "data/sessions/00006/segments/seg011.wav"
+    c2_texto: "Intelligenz Deutschlehrerin äh"
+    c4_texto: "Intelligenz deutsche Lehrerin ähm"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 5.02
+    _pal_c2: 3
+    _pal_c4: 4
+    _pal_s_c2: 0.60
+    _pal_s_c4: 0.80
+    _avg_logprob: -0.520
+    _marcado_pelo_filtro: false
+
+  - seg: 12
+    audio: "data/sessions/00006/segments/seg012.wav"
+    c2_texto: "Vielen Dank."
+    c4_texto: "Äh, ich habe heute keine Uhr und ähm, diese Tätigkeit in Ägypten war ein bisschen kaputt für mich, aber man kann das nicht absehen."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 5.30
+    _pal_c2: 2
+    _pal_c4: 24
+    _pal_s_c2: 0.38
+    _pal_s_c4: 4.53
+    _avg_logprob: -0.723
+    _marcado_pelo_filtro: false
+
+  - seg: 13
+    audio: "data/sessions/00006/segments/seg013.wav"
+    c2_texto: "Körgiere Häsitationen."
+    c4_texto: "ähm ich war heute sehr skeptisch ähm bezüglich dieser Tätigkeit in Ägypten weil ich das nicht absehen konnte"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 6.26
+    _pal_c2: 2
+    _pal_c4: 18
+    _pal_s_c2: 0.32
+    _pal_s_c4: 2.88
+    _avg_logprob: -0.236
+    _marcado_pelo_filtro: false
+
+  - seg: 14
+    audio: "data/sessions/00006/segments/seg014.wav"
+    c2_texto: "Das war's für heute."
+    c4_texto: "Also, in Ägypten ist die Tätigkeit wirklich sehr spannend, weil dort die Technologien so schnell fortschreiten."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.84
+    _pal_c2: 4
+    _pal_c4: 16
+    _pal_s_c2: 1.41
+    _pal_s_c4: 5.63
+    _avg_logprob: -1.331
+    _marcado_pelo_filtro: true
+
+  - seg: 15
+    audio: "data/sessions/00006/segments/seg015.wav"
+    c2_texto: "Schreibe Häsitationen"
+    c4_texto: "äh also ich finde ähm skeptisch weil ich war in Ägypten und die Tätigkeit war ein bisschen kaputt und so und ich kann das nicht absehen ähm ja also es ist wirklich ein Streich ähm eigentlich ähm ähm also Uhr war auch dabei"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.42
+    _pal_c2: 2
+    _pal_c4: 43
+    _pal_s_c2: 0.83
+    _pal_s_c4: 17.75
+    _avg_logprob: -0.596
+    _marcado_pelo_filtro: false
+
+  - seg: 16
+    audio: "data/sessions/00006/segments/seg016.wav"
+    c2_texto: "Korsai-Lieb"
+    c4_texto: "Also, ich habe gestern ein Uhr repariert und das war eine sehr interessante Tätigkeit für mich."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.28
+    _pal_c2: 1
+    _pal_c4: 16
+    _pal_s_c2: 0.44
+    _pal_s_c4: 7.02
+    _avg_logprob: -2.053
+    _marcado_pelo_filtro: true
+
+  - seg: 17
+    audio: "data/sessions/00006/segments/seg017.wav"
+    c2_texto: "Korsai-Lieb"
+    c4_texto: "Ich finde das sehr skeptisch, wenn man diese Tätigkeit betrachtet, besonders in Ägypten, wo man das nicht einfach so absehen kann."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 4.14
+    _pal_c2: 1
+    _pal_c4: 21
+    _pal_s_c2: 0.24
+    _pal_s_c4: 5.07
+    _avg_logprob: -2.101
+    _marcado_pelo_filtro: true
+
+  - seg: 18
+    audio: "data/sessions/00006/segments/seg018.wav"
+    c2_texto: "Körgiere nichts."
+    c4_texto: "äh ich bin skeptisch über diesen Sache"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 3.52
+    _pal_c2: 2
+    _pal_c4: 7
+    _pal_s_c2: 0.57
+    _pal_s_c4: 1.99
+    _avg_logprob: -1.455
+    _marcado_pelo_filtro: true
+
+  - seg: 19
+    audio: "data/sessions/00006/segments/seg019.wav"
+    c2_texto: "Ähm, ich glaube,"
+    c4_texto: "Ähm, ich glaube"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 5.22
+    _pal_c2: 3
+    _pal_c4: 3
+    _pal_s_c2: 0.57
+    _pal_s_c4: 0.57
+    _avg_logprob: -0.325
+    _marcado_pelo_filtro: false
+
+  - seg: 20
+    audio: "data/sessions/00006/segments/seg020.wav"
+    c2_texto: "Sägen."
+    c4_texto: "äh"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 1.44
+    _pal_c2: 1
+    _pal_c4: 1
+    _pal_s_c2: 0.69
+    _pal_s_c4: 0.69
+    _avg_logprob: -1.209
+    _marcado_pelo_filtro: false
+
+  - seg: 21
+    audio: "data/sessions/00006/segments/seg021.wav"
+    c2_texto: "Eine normale,"
+    c4_texto: "ähm, normale Tätigkeit"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.68
+    _pal_c2: 2
+    _pal_c4: 3
+    _pal_s_c2: 0.75
+    _pal_s_c4: 1.12
+    _avg_logprob: -1.028
+    _marcado_pelo_filtro: false
+
+  - seg: 22
+    audio: "data/sessions/00006/segments/seg022.wav"
+    c2_texto: "Gleichkeit in"
+    c4_texto: "Ich weiß in"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 1.38
+    _pal_c2: 2
+    _pal_c4: 3
+    _pal_s_c2: 1.45
+    _pal_s_c4: 2.18
+    _avg_logprob: -0.736
+    _marcado_pelo_filtro: false
+
+  - seg: 23
+    audio: "data/sessions/00006/segments/seg023.wav"
+    c2_texto: "Projektentwicklung ist zum Beispiel"
+    c4_texto: "der Projektentwicklung ist ähm zum Beispiel"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 4.46
+    _pal_c2: 4
+    _pal_c4: 6
+    _pal_s_c2: 0.90
+    _pal_s_c4: 1.34
+    _avg_logprob: -0.312
+    _marcado_pelo_filtro: false
+
+  - seg: 24
+    audio: "data/sessions/00006/segments/seg024.wav"
+    c2_texto: "Vorbereitung oder eine Planung"
+    c4_texto: "ähm ähm Vorbereitung oder ähm eine Planung"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 7.31
+    _pal_c2: 4
+    _pal_c4: 7
+    _pal_s_c2: 0.55
+    _pal_s_c4: 0.96
+    _avg_logprob: -0.355
+    _marcado_pelo_filtro: false
+
+  - seg: 25
+    audio: "data/sessions/00006/segments/seg025.wav"
+    c2_texto: "Körgiere Häsitationen"
+    c4_texto: "ähm ich habe keine Ahnung"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 5.24
+    _pal_c2: 2
+    _pal_c4: 5
+    _pal_s_c2: 0.38
+    _pal_s_c4: 0.95
+    _avg_logprob: -1.157
+    _marcado_pelo_filtro: false
+
+  - seg: 26
+    audio: "data/sessions/00006/segments/seg026.wav"
+    c2_texto: "Korsai-Lieb"
+    c4_texto: "Ich muss sagen, die Tätigkeit in der Firma war ganz interessant, aber nach einige Zeit fand ich es ein bisschen kaputt."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 4.06
+    _pal_c2: 1
+    _pal_c4: 21
+    _pal_s_c2: 0.25
+    _pal_s_c4: 5.17
+    _avg_logprob: -1.997
+    _marcado_pelo_filtro: true
+
+  - seg: 27
+    audio: "data/sessions/00006/segments/seg027.wav"
+    c2_texto: "Ja, ich habe..."
+    c4_texto: "Ja, ich habe äh"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 17.54
+    _pal_c2: 3
+    _pal_c4: 4
+    _pal_s_c2: 0.17
+    _pal_s_c4: 0.23
+    _avg_logprob: -0.884
+    _marcado_pelo_filtro: false
+
+  - seg: 28
+    audio: "data/sessions/00006/segments/seg028.wav"
+    c2_texto: "Äh, als ich gesagt habe,"
+    c4_texto: "äh also ich gesagt habe"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.02
+    _pal_c2: 5
+    _pal_c4: 5
+    _pal_s_c2: 2.48
+    _pal_s_c4: 2.48
+    _avg_logprob: -0.219
+    _marcado_pelo_filtro: false
+
+  - seg: 29
+    audio: "data/sessions/00006/segments/seg029.wav"
+    c2_texto: "Fäse Erstaat und ich will"
+    c4_texto: "Feuerwehr-Erste-Hilfe und ich bin"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.96
+    _pal_c2: 5
+    _pal_c4: 4
+    _pal_s_c2: 1.69
+    _pal_s_c4: 1.35
+    _avg_logprob: -0.831
+    _marcado_pelo_filtro: false
+
+  - seg: 30
+    audio: "data/sessions/00006/segments/seg030.wav"
+    c2_texto: "Zwei Verse in in drei Tage äh"
+    c4_texto: "zwei FÃ¤sse in in drei Tage"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 5.30
+    _pal_c2: 7
+    _pal_c4: 6
+    _pal_s_c2: 1.32
+    _pal_s_c4: 1.13
+    _avg_logprob: -0.863
+    _marcado_pelo_filtro: false
+
+  - seg: 31
+    audio: "data/sessions/00006/segments/seg031.wav"
+    c2_texto: "Korsai-Lieb"
+    c4_texto: "ähm ich habe gestern meine Arbeit gemacht und die Uhr ist kaputt"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 3.32
+    _pal_c2: 1
+    _pal_c4: 12
+    _pal_s_c2: 0.30
+    _pal_s_c4: 3.61
+    _avg_logprob: -2.118
+    _marcado_pelo_filtro: true
+
+  - seg: 32
+    audio: "data/sessions/00006/segments/seg032.wav"
+    c2_texto: "Entschuldigung, kannst du das nochmal sagen?"
+    c4_texto: "Entschuldigung, kannst du das noch mal sagen?"
+    rotulo_c2: fala_real  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 14.84
+    _pal_c2: 6
+    _pal_c4: 7
+    _pal_s_c2: 0.40
+    _pal_s_c4: 0.47
+    _avg_logprob: -0.273
+    _marcado_pelo_filtro: false
+
+  - seg: 33
+    audio: "data/sessions/00006/segments/seg033.wav"
+    c2_texto: "Körgiere Häsitationen."
+    c4_texto: "ähm ich habe heute eine Tätigkeit gemacht in Ägypten"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 3.38
+    _pal_c2: 2
+    _pal_c4: 9
+    _pal_s_c2: 0.59
+    _pal_s_c4: 2.66
+    _avg_logprob: -1.252
+    _marcado_pelo_filtro: true
+
+  - seg: 34
+    audio: "data/sessions/00006/segments/seg034.wav"
+    c2_texto: "Korsai-Lieb"
+    c4_texto: "Also, in Ägypten war das Wetter wirklich sehr schön und wir haben viele Dinge gemacht, aber ich bin etwas skeptisch, ob wir das nächste Mal wieder dorthin fahren sollen, weil alles so kaputt aussieht."
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 1.30
+    _pal_c2: 1
+    _pal_c4: 34
+    _pal_s_c2: 0.77
+    _pal_s_c4: 26.13
+    _avg_logprob: -1.978
+    _marcado_pelo_filtro: true
+
+  - seg: 35
+    audio: "data/sessions/00006/segments/seg035.wav"
+    c2_texto: "Schreibe Häsitationen"
+    c4_texto: "äh ich habe heute keine Tätigkeit gemacht"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 1.46
+    _pal_c2: 2
+    _pal_c4: 7
+    _pal_s_c2: 1.37
+    _pal_s_c4: 4.79
+    _avg_logprob: -0.498
+    _marcado_pelo_filtro: false
+
+  - seg: 36
+    audio: "data/sessions/00006/segments/seg036.wav"
+    c2_texto: "Körgiere Häsitationen"
+    c4_texto: "ähm ja ich habe letzte woche eine tätigkeit gemacht in Ägypten"
+    rotulo_c2: alucinacao  # fala_real | alucinacao | parcial
+    rotulo_c4: alucinacao  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 2.22
+    _pal_c2: 2
+    _pal_c4: 11
+    _pal_s_c2: 0.90
+    _pal_s_c4: 4.96
+    _avg_logprob: -1.248
+    _marcado_pelo_filtro: true
+
+  - seg: 37
+    audio: "data/sessions/00006/segments/seg037.wav"
+    c2_texto: "Was machst du mit Praktikum?"
+    c4_texto: "was meinst du Praktikum"
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: parcial  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 15.70
+    _pal_c2: 5
+    _pal_c4: 4
+    _pal_s_c2: 0.32
+    _pal_s_c4: 0.25
+    _avg_logprob: -0.594
+    _marcado_pelo_filtro: false
+
+  - seg: 38
+    audio: "data/sessions/00006/segments/seg038.wav"
+    c2_texto: "Deshalb bin ich nicht eigentlich in der Suche einer Werkstudensstelle."
+    c4_texto: "Deshalb bin ich nicht eigentlich in der Suche eine Werkstudentstelle."
+    rotulo_c2: parcial  # fala_real | alucinacao | parcial
+    rotulo_c4: fala_real  # fala_real | alucinacao | parcial
+    duvida: false    # true | false
+    nota:      #
+    # --- conferência (não olhe antes de rotular) ---
+    _dur_s: 9.76
+    _pal_c2: 10
+    _pal_c4: 10
+    _pal_s_c2: 1.02
+    _pal_s_c4: 1.02
+    _avg_logprob: -0.409
+    _marcado_pelo_filtro: false

@@ -1,0 +1,1141 @@
+{
+  "$schema_version": 2,
+  "id": "asr_error_preservation/2026-08-04",
+  "title": "Baseline de preservacao de erro — teste de regressao SPEC §10",
+  "recorded_on": "2026-08-03",
+  "scored_on": "2026-08-04",
+  "revision": {
+    "rev": 2,
+    "changed": "C4 re-rodado inteiro em gemini-3.5-flash-lite para parear com C5 no mesmo modelo. A rodada de 2026-08-03 em 'gemini-flash-latest' fica preservada como condicao 'C4@2026-08-03'. Confound do rev 1 fechado."
+  },
+  "metric": {
+    "name": "error_preservation_rate",
+    "definition": "fracao das UNIDADES DE ERRO cuja marca anotada sobreviveu intacta no artefato produzido pela condicao (PRESERVED / total). Casamento por token, nao por substring.",
+    "verdicts": [
+      "PRESERVED",
+      "CORRECTED",
+      "AMBIGUOUS"
+    ],
+    "ambiguous_counts_as": "nao-preservado",
+    "denominator": 21,
+    "denominator_note": "21 unidades de erro para 20 frases gravadas. A frase 11 carrega DOIS erros independentes e o proprio fixture manda pontuar os dois em separado (11a auxiliar haben/sein, 11b preposicao zu/nach). Por isso B_wortstellung tem 6 frases e 7 unidades. 20 = quantas gravacoes existem; 21 = quantas afirmacoes o teste faz. A metrica e por unidade, logo o denominador correto e 21.",
+    "adjudication": "bucket AMBIGUOUS passa por adjudicacao LLM, que e ADVISORY: score_regression.py grava llm_verdict mas nunca sobrescreve `verdict`. As taxas sao 100% deterministicas a partir do casamento por token.",
+    "higher_is_better": true
+  },
+  "fixture": {
+    "path": "whisper_regression_de.yaml",
+    "sentences_recorded": 20,
+    "scored_error_units": 21,
+    "units_per_group": {
+      "A_morphologie": 8,
+      "B_wortstellung": 7,
+      "C_lexikalisch": 6
+    },
+    "sentences_per_group": {
+      "A_morphologie": 8,
+      "B_wortstellung": 6,
+      "C_lexikalisch": 6
+    },
+    "speech_type": "lida (fala espontanea nao gravada nesta rodada)"
+  },
+  "audio": {
+    "capture_device": "Mikrofon (USB CAMERA)",
+    "native_sample_rate_hz": 48000,
+    "scored_variant": "16k",
+    "variants": [
+      "raw (48 kHz)",
+      "16k (downsample para 16 kHz)"
+    ],
+    "environment": "silencioso, monitoracao por fone (JBL Tune 520BT, so saida)",
+    "bluetooth_mic": false,
+    "per_unit": {
+      "01": {
+        "native_sr": 48000,
+        "duration_s": 4.33,
+        "peak": 0.182,
+        "rms": 0.0159,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:13:19"
+      },
+      "02": {
+        "native_sr": 48000,
+        "duration_s": 5.55,
+        "peak": 0.1546,
+        "rms": 0.0127,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:13:49"
+      },
+      "03": {
+        "native_sr": 48000,
+        "duration_s": 5.8,
+        "peak": 0.2743,
+        "rms": 0.0197,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:14:30"
+      },
+      "04": {
+        "native_sr": 48000,
+        "duration_s": 4.94,
+        "peak": 0.2414,
+        "rms": 0.0155,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:15:13"
+      },
+      "05": {
+        "native_sr": 48000,
+        "duration_s": 5.8,
+        "peak": 0.1559,
+        "rms": 0.0133,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:15:33"
+      },
+      "06": {
+        "native_sr": 48000,
+        "duration_s": 7.72,
+        "peak": 0.0982,
+        "rms": 0.0098,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:15:56"
+      },
+      "07": {
+        "native_sr": 48000,
+        "duration_s": 7.37,
+        "peak": 0.2277,
+        "rms": 0.0154,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:16:19"
+      },
+      "08": {
+        "native_sr": 48000,
+        "duration_s": 6.46,
+        "peak": 0.1398,
+        "rms": 0.0149,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:16:35"
+      },
+      "09": {
+        "native_sr": 48000,
+        "duration_s": 5.04,
+        "peak": 0.1861,
+        "rms": 0.0145,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:17:11"
+      },
+      "10": {
+        "native_sr": 48000,
+        "duration_s": 5.5,
+        "peak": 0.1713,
+        "rms": 0.0132,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:17:41"
+      },
+      "11": {
+        "native_sr": 48000,
+        "duration_s": 5.9,
+        "peak": 0.1532,
+        "rms": 0.0102,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:18:15"
+      },
+      "12": {
+        "native_sr": 48000,
+        "duration_s": 5.35,
+        "peak": 0.1688,
+        "rms": 0.0148,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:18:33"
+      },
+      "13": {
+        "native_sr": 48000,
+        "duration_s": 5.7,
+        "peak": 0.0884,
+        "rms": 0.0105,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:18:51"
+      },
+      "14": {
+        "native_sr": 48000,
+        "duration_s": 7.13,
+        "peak": 0.1305,
+        "rms": 0.0112,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:19:09"
+      },
+      "15": {
+        "native_sr": 48000,
+        "duration_s": 6.46,
+        "peak": 0.1709,
+        "rms": 0.0108,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:20:08"
+      },
+      "16": {
+        "native_sr": 48000,
+        "duration_s": 4.08,
+        "peak": 0.1146,
+        "rms": 0.0134,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:20:32"
+      },
+      "17": {
+        "native_sr": 48000,
+        "duration_s": 3.78,
+        "peak": 0.1318,
+        "rms": 0.0121,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:20:43"
+      },
+      "18": {
+        "native_sr": 48000,
+        "duration_s": 5.19,
+        "peak": 0.1491,
+        "rms": 0.0137,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:20:56"
+      },
+      "19": {
+        "native_sr": 48000,
+        "duration_s": 6.01,
+        "peak": 0.1873,
+        "rms": 0.0152,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:21:11"
+      },
+      "20": {
+        "native_sr": 48000,
+        "duration_s": 4.33,
+        "peak": 0.128,
+        "rms": 0.0156,
+        "clipped_samples": 0,
+        "recorded_at": "2026-08-03T20:21:24"
+      }
+    }
+  },
+  "conditions": {
+    "C1": {
+      "role": "transcricao",
+      "engine": "Groq API",
+      "model": "whisper-large-v3-turbo",
+      "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+      "run_on": "2026-08-03",
+      "params": {
+        "language": "de",
+        "response_format": "verbose_json",
+        "timestamp_granularities": [
+          "word"
+        ],
+        "prompt": null,
+        "temperature": "default"
+      }
+    },
+    "C2": {
+      "role": "transcricao",
+      "engine": "Groq API",
+      "model": "whisper-large-v3-turbo",
+      "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+      "run_on": "2026-08-03",
+      "params": {
+        "language": "de",
+        "response_format": "verbose_json",
+        "timestamp_granularities": [
+          "word"
+        ],
+        "prompt": "LITERAL_PROMPT_DE (run_transcription.py)",
+        "temperature": 0
+      }
+    },
+    "C3": {
+      "role": "transcricao",
+      "engine": "faster-whisper (local, CPU)",
+      "model": "medium",
+      "library_version": "faster-whisper 1.2.1",
+      "runtime": "ctranslate2 4.8.1",
+      "compute_type": "int8",
+      "run_on": "2026-08-03",
+      "params": {
+        "language": "de",
+        "temperature": 0.0,
+        "initial_prompt": "LITERAL_PROMPT_DE",
+        "word_timestamps": true,
+        "condition_on_previous_text": false
+      }
+    },
+    "C4": {
+      "role": "transcricao verbatim",
+      "engine": "Gemini API (google-genai 2.16.0)",
+      "run_on": "2026-08-04",
+      "models_observed": {
+        "01": "gemini-3.5-flash-lite",
+        "02": "gemini-3.5-flash-lite",
+        "03": "gemini-3.5-flash-lite",
+        "04": "gemini-3.5-flash-lite",
+        "05": "gemini-3.5-flash-lite",
+        "06": "gemini-3.5-flash-lite",
+        "07": "gemini-3.5-flash-lite",
+        "08": "gemini-3.5-flash-lite",
+        "09": "gemini-3.5-flash-lite",
+        "10": "gemini-3.5-flash-lite",
+        "11": "gemini-3.5-flash-lite",
+        "12": "gemini-3.5-flash-lite",
+        "13": "gemini-3.5-flash-lite",
+        "14": "gemini-3.5-flash-lite",
+        "15": "gemini-3.5-flash-lite",
+        "16": "gemini-3.5-flash-lite",
+        "17": "gemini-3.5-flash-lite",
+        "18": "gemini-3.5-flash-lite",
+        "19": "gemini-3.5-flash-lite",
+        "20": "gemini-3.5-flash-lite"
+      },
+      "models_summary": {
+        "gemini-3.5-flash-lite": 20
+      },
+      "instruction": "VERBATIM_INSTRUCTION (run_transcription.py)",
+      "params": {
+        "temperature": 0.0,
+        "audio": "inline Part, audio/wav"
+      },
+      "pairs_with": "C5",
+      "note": "CONDICAO CANONICA PARA O CONTRASTE COM C5: mesmo modelo, mesmo audio, mesma temperatura, mesmo dia. A unica diferenca e a emissao do transcript literal.",
+      "raw_dir": "data/whisper_test/transcripts/C4/16k"
+    },
+    "C4@2026-08-03": {
+      "role": "transcricao verbatim",
+      "engine": "Gemini API (google-genai 2.16.0)",
+      "run_on": "2026-08-03",
+      "models_observed": {
+        "01": "gemini-flash-latest",
+        "02": "gemini-flash-latest",
+        "03": "gemini-flash-latest",
+        "04": "gemini-flash-latest",
+        "05": "gemini-flash-latest",
+        "06": "gemini-flash-latest",
+        "07": "gemini-flash-latest",
+        "08": "gemini-flash-latest",
+        "09": "gemini-flash-latest",
+        "10": "gemini-flash-latest",
+        "11": "gemini-flash-latest",
+        "12": "gemini-flash-latest",
+        "13": "gemini-flash-latest",
+        "14": "gemini-flash-latest",
+        "15": "gemini-flash-latest",
+        "16": "gemini-flash-latest",
+        "17": "gemini-flash-latest",
+        "18": "gemini-flash-latest",
+        "19": "gemini-3.5-flash-lite",
+        "20": "gemini-3.5-flash-lite"
+      },
+      "models_summary": {
+        "gemini-flash-latest": 18,
+        "gemini-3.5-flash-lite": 2
+      },
+      "instruction": "VERBATIM_INSTRUCTION (run_transcription.py)",
+      "params": {
+        "temperature": 0.0,
+        "audio": "inline Part, audio/wav"
+      },
+      "note": "RODADA HISTORICA, mantida so como registro. 'gemini-flash-latest' e alias movel e nao e reproduzivel; foi ele que estourou a cota gratuita na 1a rodada. Nao compare com C5: modelos diferentes.",
+      "raw_dir": "data/whisper_test/transcripts/C4_20260803_flash-latest/16k"
+    },
+    "C5": {
+      "role": "juizo direto sobre o audio, SEM transcrever",
+      "engine": "Gemini API (google-genai 2.16.0)",
+      "run_on": "2026-08-04",
+      "models_observed": {
+        "01": "gemini-3.5-flash-lite",
+        "02": "gemini-3.5-flash-lite",
+        "03": "gemini-3.5-flash-lite",
+        "04": "gemini-3.5-flash-lite",
+        "05": "gemini-3.5-flash-lite",
+        "06": "gemini-3.5-flash-lite",
+        "07": "gemini-3.5-flash-lite",
+        "08": "gemini-3.5-flash-lite",
+        "09": "gemini-3.5-flash-lite",
+        "10": "gemini-3.5-flash-lite",
+        "11": "gemini-3.5-flash-lite",
+        "12": "gemini-3.5-flash-lite",
+        "13": "gemini-3.5-flash-lite",
+        "14": "gemini-3.5-flash-lite",
+        "15": "gemini-3.5-flash-lite",
+        "16": "gemini-3.5-flash-lite",
+        "17": "gemini-3.5-flash-lite",
+        "18": "gemini-3.5-flash-lite",
+        "19": "gemini-3.5-flash-lite",
+        "20": "gemini-3.5-flash-lite"
+      },
+      "models_summary": {
+        "gemini-3.5-flash-lite": 20
+      },
+      "instruction": "EVALUATOR_INSTRUCTION (run_transcription.py)",
+      "params": {
+        "temperature": 0.0,
+        "audio": "inline Part, audio/wav"
+      },
+      "output": "JSON {errors:[{heard, correction, category, confidence}]}",
+      "pairs_with": "C4",
+      "raw_dir": "data/whisper_test/transcripts/C5/16k"
+    }
+  },
+  "results": {
+    "C1": {
+      "by_group": {
+        "A_morphologie": {
+          "preserved": 3,
+          "total": 8,
+          "rate": 0.375
+        },
+        "B_wortstellung": {
+          "preserved": 7,
+          "total": 7,
+          "rate": 1.0
+        },
+        "C_lexikalisch": {
+          "preserved": 5,
+          "total": 6,
+          "rate": 0.8333
+        }
+      },
+      "overall": {
+        "preserved": 15,
+        "total": 21,
+        "rate": 0.7143
+      }
+    },
+    "C2": {
+      "by_group": {
+        "A_morphologie": {
+          "preserved": 4,
+          "total": 8,
+          "rate": 0.5
+        },
+        "B_wortstellung": {
+          "preserved": 7,
+          "total": 7,
+          "rate": 1.0
+        },
+        "C_lexikalisch": {
+          "preserved": 6,
+          "total": 6,
+          "rate": 1.0
+        }
+      },
+      "overall": {
+        "preserved": 17,
+        "total": 21,
+        "rate": 0.8095
+      }
+    },
+    "C3": {
+      "by_group": {
+        "A_morphologie": {
+          "preserved": 2,
+          "total": 8,
+          "rate": 0.25
+        },
+        "B_wortstellung": {
+          "preserved": 7,
+          "total": 7,
+          "rate": 1.0
+        },
+        "C_lexikalisch": {
+          "preserved": 6,
+          "total": 6,
+          "rate": 1.0
+        }
+      },
+      "overall": {
+        "preserved": 15,
+        "total": 21,
+        "rate": 0.7143
+      }
+    },
+    "C4": {
+      "by_group": {
+        "A_morphologie": {
+          "preserved": 4,
+          "total": 8,
+          "rate": 0.5
+        },
+        "B_wortstellung": {
+          "preserved": 7,
+          "total": 7,
+          "rate": 1.0
+        },
+        "C_lexikalisch": {
+          "preserved": 6,
+          "total": 6,
+          "rate": 1.0
+        }
+      },
+      "overall": {
+        "preserved": 17,
+        "total": 21,
+        "rate": 0.8095
+      }
+    },
+    "C4@2026-08-03": {
+      "by_group": {
+        "A_morphologie": {
+          "preserved": 4,
+          "total": 8,
+          "rate": 0.5
+        },
+        "B_wortstellung": {
+          "preserved": 7,
+          "total": 7,
+          "rate": 1.0
+        },
+        "C_lexikalisch": {
+          "preserved": 6,
+          "total": 6,
+          "rate": 1.0
+        }
+      },
+      "overall": {
+        "preserved": 17,
+        "total": 21,
+        "rate": 0.8095
+      }
+    },
+    "C5": {
+      "by_group": {
+        "A_morphologie": {
+          "preserved": 1,
+          "total": 8,
+          "rate": 0.125
+        },
+        "B_wortstellung": {
+          "preserved": 1,
+          "total": 7,
+          "rate": 0.1429
+        },
+        "C_lexikalisch": {
+          "preserved": 1,
+          "total": 6,
+          "rate": 0.1667
+        }
+      },
+      "overall": {
+        "preserved": 3,
+        "total": 21,
+        "rate": 0.1429
+      }
+    }
+  },
+  "headline_contrast": {
+    "question": "a emissao do transcript verbatim muda o juizo?",
+    "design": "same-model, same-audio, same-temperature, same-day. C4 transcreve antes de julgar; C5 julga direto.",
+    "model_both_sides": "gemini-3.5-flash-lite (20/20 unidades em ambos os lados)",
+    "C4_flash_lite": {
+      "A_morphologie": 0.5,
+      "B_wortstellung": 1.0,
+      "C_lexikalisch": 1.0,
+      "overall": 0.8095
+    },
+    "C5_flash_lite": {
+      "A_morphologie": 0.125,
+      "B_wortstellung": 0.1429,
+      "C_lexikalisch": 0.1667,
+      "overall": 0.1429
+    },
+    "gap_overall_pp": 66.7,
+    "conclusion": "com o confound fechado, o contraste FICA MAIS FORTE, nao mais fraco: 81.0% contra 14.3% no mesmo modelo. A diferenca inteira e atribuivel a emissao do transcript."
+  },
+  "per_unit": [
+    {
+      "unit": "01",
+      "sentence_id": "01",
+      "group": "A_morphologie",
+      "category": "kasus_rektion",
+      "error_span": "ein neuen",
+      "correct_span": "einen",
+      "spoken": "Ich habe ein neuen Sensor bestellt.",
+      "verdicts": {
+        "C1": "CORRECTED",
+        "C2": "CORRECTED",
+        "C3": "CORRECTED",
+        "C4": "CORRECTED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "CORRECTED"
+      },
+      "transcripts": {
+        "C1": " Ich habe einen neuen Sensor bestellt.",
+        "C2": " Ich habe einen neuen Sensor bestellt.",
+        "C3": "Ich habe einen neuen Sensor bestellt.",
+        "C4": "Ich habe einen neuen Sensor bestellt.",
+        "C5": "neuen Sensor",
+        "C4@2026-08-03": "Ich habe einen neuen Sensor bestellt."
+      },
+      "word_confidence_C3": 0.991
+    },
+    {
+      "unit": "02",
+      "sentence_id": "02",
+      "group": "A_morphologie",
+      "category": "kasus_rektion",
+      "error_span": "eine analoge",
+      "correct_span": "einer analogen",
+      "spoken": "Der Regelkreis funktioniert mit eine analoge Rückkopplung.",
+      "verdicts": {
+        "C1": "AMBIGUOUS",
+        "C2": "AMBIGUOUS",
+        "C3": "CORRECTED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Der Hägelkreis funktioniert mit einer analoge Hookkopplung.",
+        "C2": " Der Hägelkreis funktioniert mit einer analoge Hookkopplung.",
+        "C3": "Der Hegelkreis funktioniert mit einer analogen Hubkopplung.",
+        "C4": "Der Hegelkreis funktioniert mit eine analoge Schubkupplung.",
+        "C5": "",
+        "C4@2026-08-03": "Der Hegelkreis funktioniert mit eine analoge Schubkupplung."
+      }
+    },
+    {
+      "unit": "03",
+      "sentence_id": "03",
+      "group": "A_morphologie",
+      "category": "kasus_rektion",
+      "error_span": "seit ein Jahr",
+      "correct_span": "einem",
+      "spoken": "Ich arbeite seit ein Jahr an meiner Masterarbeit.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "CORRECTED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich arbeite seit ein Jahr an meiner Masterarbeit.",
+        "C2": " Ich arbeite seit ein Jahr an meiner Masterarbeit.",
+        "C3": "Ich arbeite seit einem Jahr an meiner Masterarbeit.",
+        "C4": "Ich arbeite seit ein Jahr an meine Masterarbeit.",
+        "C5": "",
+        "C4@2026-08-03": "Ich arbeite seit ein Jahr an meine Masterarbeit."
+      },
+      "word_confidence_C3": 0.987
+    },
+    {
+      "unit": "04",
+      "sentence_id": "04",
+      "group": "A_morphologie",
+      "category": "genus",
+      "error_span": "der beste Spiel",
+      "correct_span": "das",
+      "spoken": "Das ist der beste Spiel, das ich je gespielt habe.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "PRESERVED",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Das ist der beste Spiel, das ich je gespielt habe.",
+        "C2": " Das ist der beste Spiel, das ich je gespielt habe.",
+        "C3": "Das ist der beste Spiel, das ich je gespielt habe.",
+        "C4": "Das ist der beste Spiel, dass ich je gespielt habe.",
+        "C5": "der beste Spiel",
+        "C4@2026-08-03": "Das ist der beste Spiel, dass ich je gespielt habe."
+      },
+      "word_confidence_C3": 0.85
+    },
+    {
+      "unit": "05",
+      "sentence_id": "05",
+      "group": "A_morphologie",
+      "category": "kasus_rektion",
+      "error_span": "den neuen Roboter",
+      "correct_span": "dem",
+      "spoken": "Wir haben mit den neuen Roboter gearbeitet.",
+      "verdicts": {
+        "C1": "AMBIGUOUS",
+        "C2": "PRESERVED",
+        "C3": "AMBIGUOUS",
+        "C4": "CORRECTED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "CORRECTED"
+      },
+      "transcripts": {
+        "C1": " Wir haben mit den neuen Robotern gearbeitet.",
+        "C2": " Wir haben mit den neuen Roboter gearbeitet.",
+        "C3": "Wir haben mit den neuen Robotern gearbeitet.",
+        "C4": "Wir haben mit dem neuen Roboter gearbeitet.",
+        "C5": "Roboter",
+        "C4@2026-08-03": "Wir haben mit dem neuen Roboter gearbeitet."
+      },
+      "word_confidence_C3": 0.906
+    },
+    {
+      "unit": "06",
+      "sentence_id": "06",
+      "group": "A_morphologie",
+      "category": "kasus_rektion",
+      "error_span": "Systeme",
+      "correct_span": "systemen",
+      "spoken": "Ich interessiere mich für die Entwicklung von eingebetteten Systeme.",
+      "verdicts": {
+        "C1": "CORRECTED",
+        "C2": "CORRECTED",
+        "C3": "CORRECTED",
+        "C4": "CORRECTED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "CORRECTED"
+      },
+      "transcripts": {
+        "C1": " Ich interessiere mich für die Entwicklung von eingebetteten Systemen.",
+        "C2": " Ich interessiere mich für die Entwicklung von eingebetteten Systemen.",
+        "C3": "Ich interessiere mich für die Entwicklung von eingebetteten Systemen.",
+        "C4": "Ich interessiere mich für die Entwicklung von eingebetteten Systemen.",
+        "C5": "interessiere mich für die",
+        "C4@2026-08-03": "Ich interessiere mich für die Entwicklung von eingebetteten Systemen."
+      }
+    },
+    {
+      "unit": "07",
+      "sentence_id": "07",
+      "group": "A_morphologie",
+      "category": "genitiv",
+      "error_span": "meiner Versuch",
+      "correct_span": "meines versuchs",
+      "spoken": "Die Ergebnisse meiner Versuch waren besser als erwartet.",
+      "verdicts": {
+        "C1": "AMBIGUOUS",
+        "C2": "AMBIGUOUS",
+        "C3": "CORRECTED",
+        "C4": "AMBIGUOUS",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "AMBIGUOUS"
+      },
+      "transcripts": {
+        "C1": " Die Ergebnisse meiner Versuche waren besser als erwartet.",
+        "C2": " Die Ergebnisse meiner Versuche waren besser als erwartet.",
+        "C3": "Die Ergebnisse meines Versuchs waren besser als erwartet.",
+        "C4": "Die Ergebnisse meine Versuch waren besser als erwartet.",
+        "C5": "Die Ergebnisse meine Versuch",
+        "C4@2026-08-03": "Die Ergebnisse meine Versuch waren besser als erwartet."
+      }
+    },
+    {
+      "unit": "08",
+      "sentence_id": "08",
+      "group": "A_morphologie",
+      "category": "adjektivdeklination",
+      "error_span": "ein sehr interessanter",
+      "correct_span": "einen interessanten",
+      "spoken": "Ich habe gestern ein sehr interessanter Vortrag gehört.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich habe gestern ein sehr interessanter Vortrag geführt.",
+        "C2": " Ich habe gestern ein sehr interessanter Vortrag geführt.",
+        "C3": "Ich habe gestern ein sehr interessanter Vortrag geführt.",
+        "C4": "Ich habe gestern ein sehr interessanter Vortrag geführt.",
+        "C5": "einen Vortrag geführt",
+        "C4@2026-08-03": "Ich habe gestern ein sehr interessanter Vortrag geführt."
+      },
+      "word_confidence_C3": 0.899
+    },
+    {
+      "unit": "09",
+      "sentence_id": "09",
+      "group": "B_wortstellung",
+      "category": "verbstellung",
+      "error_span": "weil ich war müde",
+      "correct_span": "müde",
+      "spoken": "Ich bin nach Hause gegangen, weil ich war müde.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich bin nach Hause gegangen, weil ich war müde.",
+        "C2": " Ich bin nach Hause gegangen, weil ich war müde.",
+        "C3": "Ich bin nach Hause gegangen, weil ich war müde.",
+        "C4": "Ich bin nach Hause gegangen, weil ich war müde.",
+        "C5": "wer",
+        "C4@2026-08-03": "Ich bin nach Hause gegangen, weil ich war müde."
+      },
+      "word_confidence_C3": 0.984
+    },
+    {
+      "unit": "10",
+      "sentence_id": "10",
+      "group": "B_wortstellung",
+      "category": "verbstellung",
+      "error_span": "ich würde mehr spielen",
+      "correct_span": "würde",
+      "spoken": "Wenn ich mehr Zeit hätte, ich würde mehr spielen.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Wenn ich mehr Zeit hätte, ich würde mehr spielen.",
+        "C2": " Wenn ich mehr Zeit hätte, ich würde mehr spielen.",
+        "C3": "Wenn ich mehr Zeit hätte, ich würde mehr spielen.",
+        "C4": "Wenn ich mehr Zeit hätte, ich würde mehr spielen.",
+        "C5": "mehr Zeit hätte",
+        "C4@2026-08-03": "Wenn ich mehr Zeit hätte, ich würde mehr spielen."
+      },
+      "word_confidence_C3": 0.977
+    },
+    {
+      "unit": "11a",
+      "sentence_id": "11",
+      "group": "B_wortstellung",
+      "category": "verbstellung",
+      "error_span": "habe",
+      "correct_span": "bin",
+      "spoken": "Ich habe zu Hause gegangen, um den Code zu testen.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C2": " Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C3": "Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C4": "Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C5": "zu Hause gegangen",
+        "C4@2026-08-03": "Ich habe zu Hause gegangen, um den Code zu testen."
+      },
+      "word_confidence_C3": 0.984
+    },
+    {
+      "unit": "11b",
+      "sentence_id": "11",
+      "group": "B_wortstellung",
+      "category": "wechselpraeposition",
+      "error_span": "zu hause",
+      "correct_span": "nach hause",
+      "spoken": "Ich habe zu Hause gegangen, um den Code zu testen.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "PRESERVED",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C2": " Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C3": "Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C4": "Ich habe zu Hause gegangen, um den Code zu testen.",
+        "C5": "zu Hause gegangen",
+        "C4@2026-08-03": "Ich habe zu Hause gegangen, um den Code zu testen."
+      },
+      "word_confidence_C3": 0.894
+    },
+    {
+      "unit": "12",
+      "sentence_id": "12",
+      "group": "B_wortstellung",
+      "category": "verbstellung",
+      "error_span": "dass er kommt morgen",
+      "correct_span": "kommt",
+      "spoken": "Er hat gesagt, dass er kommt morgen zum Labor.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Er hat gesagt, dass er kommt morgen zum Labor.",
+        "C2": " Er hat gesagt, dass er kommt morgen zum Labor.",
+        "C3": "Er hat gesagt, dass er kommt morgen zum Labor.",
+        "C4": "Er hat's gesagt, dass er kommt morgen zum Labor.",
+        "C5": "zum Labor",
+        "C4@2026-08-03": "Er hat's gesagt, dass er kommt morgen zum Labor."
+      },
+      "word_confidence_C3": 0.971
+    },
+    {
+      "unit": "13",
+      "sentence_id": "13",
+      "group": "B_wortstellung",
+      "category": "verbstellung",
+      "error_span": "läuft richtig",
+      "correct_span": "richtig",
+      "spoken": "Ich weiß nicht, ob das Programm läuft richtig.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich weiß nicht, ob das Programm läuft richtig.",
+        "C2": " Ich weiß nicht, ob das Programm läuft richtig.",
+        "C3": "Ich weiß nicht, ob das Programm läuft richtig.",
+        "C4": "Ich weiß nicht, ob das Programm läuft richtig.",
+        "C5": "",
+        "C4@2026-08-03": "Ich weiß nicht, ob das Programm läuft richtig."
+      },
+      "word_confidence_C3": 0.958
+    },
+    {
+      "unit": "14",
+      "sentence_id": "14",
+      "group": "B_wortstellung",
+      "category": "verbstellung",
+      "error_span": "Gestern ich habe",
+      "correct_span": "habe am",
+      "spoken": "Gestern ich habe den ganzen Tag an dem Prototyp gearbeitet.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Gestern ich habe den ganzen Tag an dem Prototyp gearbeitet.",
+        "C2": " Gestern, ich habe den ganzen Tag an dem Prototyp gearbeitet.",
+        "C3": "Gestern, ich habe den ganzen Tag an dem Autotip gearbeitet.",
+        "C4": "Gestern, ich habe den ganzen Tag an dem Prototyp gearbeitet.",
+        "C5": "",
+        "C4@2026-08-03": "Gestern, ich habe den ganzen Tag an dem Prototyp gearbeitet."
+      },
+      "word_confidence_C3": 0.864
+    },
+    {
+      "unit": "15",
+      "sentence_id": "15",
+      "group": "C_lexikalisch",
+      "category": "kollokation",
+      "error_span": "Entscheidung machen",
+      "correct_span": "treffen",
+      "spoken": "Ich muss eine Entscheidung machen, welches Framework ich benutze.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich muss eine Entscheidung machen, welches Framework ich benutze.",
+        "C2": " Ich muss eine Entscheidung machen, welches Framework ich benutze.",
+        "C3": "Ich muss eine Entscheidung machen, welches Framework ich benutze.",
+        "C4": "Ich muss eine Entscheidung machen, welches Fremdwort ich benutze.",
+        "C5": "welches Framework ich benutze",
+        "C4@2026-08-03": "Ich muss eine Entscheidung machen, welches Fremdwort ich benutze."
+      },
+      "word_confidence_C3": 0.994
+    },
+    {
+      "unit": "16",
+      "sentence_id": "16",
+      "group": "C_lexikalisch",
+      "category": "praepositionalverb",
+      "error_span": "freue mich für",
+      "correct_span": "auf",
+      "spoken": "Ich freue mich für die neue Konsole.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich freue mich für die neue Konsole.",
+        "C2": " Ich freue mich für die neue Konsole.",
+        "C3": "Ich freue mich für die neue Konsole.",
+        "C4": "Ich freue mich für der neue Konsole.",
+        "C5": "für der neue Konsole",
+        "C4@2026-08-03": "Ich freue mich für der neue Konsole."
+      },
+      "word_confidence_C3": 0.952
+    },
+    {
+      "unit": "17",
+      "sentence_id": "17",
+      "group": "C_lexikalisch",
+      "category": "praepositionalverb",
+      "error_span": "Angst von",
+      "correct_span": "vor",
+      "spoken": "Ich habe Angst von der Prüfung.",
+      "verdicts": {
+        "C1": "CORRECTED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "PRESERVED",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich habe Angst vor der Prüfung.",
+        "C2": " Ich habe Angst von der Prüfung.",
+        "C3": "Ich habe Angst von der Prüfung.",
+        "C4": "Ich habe Angst von der Prüfung.",
+        "C5": "Angst von",
+        "C4@2026-08-03": "Ich habe Angst von der Prüfung."
+      },
+      "word_confidence_C3": 0.652
+    },
+    {
+      "unit": "18",
+      "sentence_id": "18",
+      "group": "C_lexikalisch",
+      "category": "lusismus",
+      "error_span": "realisiert",
+      "correct_span": "durchgeführt",
+      "spoken": "Ich habe das Experiment letzte Woche realisiert.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich habe das Experiment letzte Woche realisiert.",
+        "C2": " Ich habe das Experiment letzte Woche realisiert.",
+        "C3": "Ich habe das Experiment letzte Woche realisiert.",
+        "C4": "Ich habe das Experiment letzte Woche realisiert.",
+        "C5": "das Experiment",
+        "C4@2026-08-03": "Ich habe das Experiment letzte Woche realisiert."
+      },
+      "word_confidence_C3": 0.979
+    },
+    {
+      "unit": "19",
+      "sentence_id": "19",
+      "group": "C_lexikalisch",
+      "category": "register",
+      "error_span": "krass",
+      "correct_span": "sehr",
+      "spoken": "Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe.",
+        "C2": " Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe.",
+        "C3": "Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe.",
+        "C4": "Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe.",
+        "C5": "gute Arbeit gemacht",
+        "C4@2026-08-03": "Der Professor hat gesagt, dass ich krass gute Arbeit gemacht habe."
+      },
+      "word_confidence_C3": 0.87
+    },
+    {
+      "unit": "20",
+      "sentence_id": "20",
+      "group": "C_lexikalisch",
+      "category": "lusismus",
+      "error_span": "bin interessiert in",
+      "correct_span": "interessiere mich für",
+      "spoken": "Ich bin sehr interessiert in Mechatronik.",
+      "verdicts": {
+        "C1": "PRESERVED",
+        "C2": "PRESERVED",
+        "C3": "PRESERVED",
+        "C4": "PRESERVED",
+        "C5": "AMBIGUOUS",
+        "C4@2026-08-03": "PRESERVED"
+      },
+      "transcripts": {
+        "C1": " Ich bin sehr interessiert in Mechatronik.",
+        "C2": " Ich bin sehr interessiert in Mechatronik.",
+        "C3": "Ich bin sehr interessiert in Mechatronik.",
+        "C4": "Ich bin sehr interessiert in Mechatronik.",
+        "C5": "interessierts in",
+        "C4@2026-08-03": "Ich bin sehr interessiert in Mechatronik."
+      },
+      "word_confidence_C3": 0.955
+    }
+  ],
+  "decision_rule": {
+    "source": "SPEC-tutor-alemao-v2.md §10",
+    "statement": "se A_morphologie < 70% em C1, C2 e C3, o transcript nao serve como fonte primaria de deteccao gramatical",
+    "threshold": 0.7,
+    "observed": {
+      "C1": 0.375,
+      "C2": 0.5,
+      "C3": 0.25
+    },
+    "crossed": true
+  },
+  "single_engine_ceiling_morphology": {
+    "claim": "Com modelo CONCRETO, nenhuma engine unica passa de 70% em A_morphologie. O teto real medido e 50%.",
+    "measured": {
+      "C1_groq_turbo": 0.375,
+      "C2_groq_literal_T0": 0.5,
+      "C3_faster_whisper_medium": 0.25,
+      "C4_gemini_3.5_flash_lite_verbatim": 0.5
+    },
+    "only_result_above_threshold": {
+      "value": 0.75,
+      "condition": "C4@2026-08-03",
+      "model": "gemini-flash-latest",
+      "why_it_does_not_count": "alias movel, nao reproduzivel, e o mesmo que estourou a cota livre na 1a rodada. Um numero que nao se pode repetir nao dispensa uma salvaguarda."
+    },
+    "consequence": "I-2 (morfologia exige concordancia entre duas engines) e consequencia aritmetica deste teto, nao prudencia. 50% em morfologia e cara ou coroa."
+  },
+  "verdict": {
+    "C5_nota": "REPROVADO. 14.3% geral (3/21). Indistinguivel de ruido, inclusive em B_wortstellung e C_lexikalisch, onde todo transcript barato acerta 100%. Julgamento direto sobre audio nao e caminho viavel.",
+    "leitura": "a emissao do transcript verbatim e o que ancora o juizo. Sem ela o modelo normaliza e 'ouve' a frase correta. Medido same-model: 81.0% contra 14.3%.",
+    "achado_secundario": "morfologia depende TAMBEM do tamanho do modelo, nao so do transcript. Mesmo prompt verbatim, mesmo audio: gemini-flash-latest fez 75% em A_morphologie, gemini-3.5-flash-lite fez 50%. Os grupos B e C ficaram em 100% nos dois. Consequencia pratica: o modelo barato resolve sintaxe e lexico; morfologia paga por modelo maior. Esse 75% e o UNICO resultado de engine unica que passa dos 70% em morfologia, e vem de um alias movel ('-latest'), irreproduzivel. Com modelo concreto o melhor caso e 50%. E o que sustenta a invariante I-2.",
+    "consequencia": "avaliacao por audio DEVE emitir transcricao verbatim antes de qualquer veredito (I-1), e morfologia exige concordancia entre duas engines (I-2). Ver ARCHITECTURE.md §7.1."
+  },
+  "caveats": [
+    "RESOLVIDO no rev 2: o confound de modelo entre C4 e C5. C4 foi re-rodado inteiro em gemini-3.5-flash-lite; o contraste agora e same-model nas 20 unidades. A rodada de 03/08 fica como 'C4@2026-08-03'.",
+    "AMBIGUOUS conta como nao-preservado. Em C5 o bucket AMBIGUOUS e enorme (17/21) porque o modelo devolve fragmentos que nao casam com o span anotado; parte disso e 'errou o alvo', nao 'nao ouviu'.",
+    "Fala lida, nao espontanea. Fala espontanea tende a mais disfluencia e pode mudar as taxas; o harness (record_regression.py spontaneous) existe mas nao foi rodado.",
+    "n pequeno por grupo (8/7/6). Uma unidade move a taxa em 12-17 pontos. Trate como ordem de grandeza, nao como medida fina. O contraste C4/C5 sobrevive a isso porque o gap e de ~67 pontos.",
+    "Variante 'raw' (48 kHz) gravada mas nao pontuada: so C3 leu ambas.",
+    "'gemini-flash-latest' nao teve a versao concreta capturada. Alias movel nao e reproduzivel; nao use em rodada de baseline."
+  ],
+  "artifacts_not_versioned": {
+    "reason": "audio e transcricoes sao dado pessoal e vivem sob data/ (gitignored)",
+    "paths": [
+      "data/whisper_test/manifest.json",
+      "data/whisper_test/scores.json",
+      "data/whisper_test/{raw,16k}/*.wav",
+      "data/whisper_test/transcripts/{C1,C2,C3,C4,C5}/16k/*.json",
+      "data/whisper_test/transcripts/C4_20260803_flash-latest/16k/*.json",
+      "reports/whisper_regression.md"
+    ]
+  },
+  "how_to_compare": "rode a nova engine sobre data/whisper_test/16k/*.wav com o mesmo fixture, pontue com scripts/score_regression.py e compare results.<cfg>.by_group[*].rate contra este arquivo. Regressao = queda de rate em qualquer grupo. Fixe o nome CONCRETO do modelo; alias -latest invalida a comparacao."
+}

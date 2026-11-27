@@ -1,0 +1,959 @@
+{
+  "gerado_em": "2026-08-11T18:46:19",
+  "corte_pal_s": 3.0,
+  "resultados": [
+    {
+      "session_id": 9,
+      "segment_idx": 4,
+      "dur_ms": 880,
+      "c4_pal_s": 67.05,
+      "c2_pal_s": 2.27,
+      "c4_texto": "ähm ja ich habe letzte Woche einen Termin beim Arzt gehabt wegen meinem Hals, weil er so wehtut und ich habe auch Fieber und ich fühle mich eigentlich total verbissen, also ähm ja ich weiß nicht genau, wie ich das ähm aussprechen soll auf Deutsch, aber es war wirklich eine große Verwirrung für mich mit dem Abreisedatum und alles.",
+      "c2_texto": "Schreibe Häsitationen",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ja also ich habe gestern ähm Fieber gehabt und mein ähm Hals tut mir auch so weh und ich glaube ich habe mich ähm verbissen ähm in die Arbeit äh und deswegen fühle ich mich so ähm ja äh anstrengend.",
+        "pal_s": 46.59,
+        "cobertura": {
+          "n_palavras": 41,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "Fieber",
+            "verbissen"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe eine Frage über die Krankenkasse, weil ich muss wissen, wie ich die Kosten für die Arztbesuche zurückbekommen kann.",
+        "pal_s": 22.73,
+        "cobertura": {
+          "n_palavras": 20,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 9,
+      "segment_idx": 1,
+      "dur_ms": 760,
+      "c4_pal_s": 63.16,
+      "c2_pal_s": 1.32,
+      "c4_texto": "Ah, hallo doc. Ähm, ich habe das Gefühl, mein Hals tut sehr weh, besonders beim Schlucken, und ich habe auch ein bisschen Fieber, glaube ich, seit gestern. Ich fühle mich total ähm verbissen und müde und weiß gar nicht, äh ob das eine Erkältung ist oder was Ernstes.",
+      "c2_texto": "Entra.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ja ich habe äh seit gestern äh Halsschmerzen und ich weiß nicht, was ich machen soll, vielleicht eine Verwirrung oder so.",
+        "pal_s": 28.95,
+        "cobertura": {
+          "n_palavras": 22,
+          "n_alvos_no_texto": 1,
+          "alvos_no_texto": [
+            "Verwirrung"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm",
+        "pal_s": 1.32,
+        "cobertura": {
+          "n_palavras": 1,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 15,
+      "dur_ms": 1081,
+      "c4_pal_s": 42.55,
+      "c2_pal_s": 2.78,
+      "c4_texto": "ähm ich muss sagen das Thema ist wirklich schwer zu verstehen und ähm ich kann Zone nicht finden an diesem Heimatort und ich muss das zusenden aber es gibt eine Erbse oder so äh na ja ich bin ausgeglichen und ohne Aufschub äh missverstehen wir alles",
+      "c2_texto": "Das war's.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Ich finde, dass die Zone ist sehr gut, aber ähm ich habe mein Heimatort vermisst, weil dort es ist ganz ausgeglichen und ähm ja, ich muss meine Dokumente zusenden.",
+        "pal_s": 26.83,
+        "cobertura": {
+          "n_palavras": 29,
+          "n_alvos_no_texto": 4,
+          "alvos_no_texto": [
+            "Heimatort",
+            "ausgeglichen",
+            "finde",
+            "zusenden"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "äh ich möchte heute über dieses Thema sprechen weil es sehr wichtig ist.",
+        "pal_s": 12.03,
+        "cobertura": {
+          "n_palavras": 13,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 37,
+      "dur_ms": 1021,
+      "c4_pal_s": 30.36,
+      "c2_pal_s": 1.96,
+      "c4_texto": "ähm, ich muss noch einen Termin vereinbaren mit dem Inder, äh weil die Erregung äh ist sehr groß bei mir und äh ich habe alles im Blick, Mach dir keine Sorgen!",
+      "c2_texto": "Körgiere Häsitationen.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe heute eine Inder gesehen ähm und das hat mir den Tag verderben",
+        "pal_s": 14.69,
+        "cobertura": {
+          "n_palavras": 15,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "Inder",
+            "verderben"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also ich finde das Thema sehr interessant, äh weil die Leute heutzutage sehr viel über Geld sprechen.",
+        "pal_s": 16.65,
+        "cobertura": {
+          "n_palavras": 17,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 26,
+      "dur_ms": 1420,
+      "c4_pal_s": 29.58,
+      "c2_pal_s": 2.11,
+      "c4_texto": "Also äh ich habe mit dem Verkäufer gesprochen und äh wir haben vereinbart äh dass wir das Datum ändern, aber ich habe ein bisschen Angst, dass das die Stimmung verderben könnte, aber ja mach dir keine Sorgen ich habe alles im Blick.",
+      "c2_texto": "Korsai-Lieb-Geräusche",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Ich muss mit dir vereinbaren einen Termin, weil ich habe die Sachen schon verderbt, aber ähm mach dir keine Sorgen, ich habe alles im Blick.",
+        "pal_s": 17.61,
+        "cobertura": {
+          "n_palavras": 25,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "verderbt",
+            "vereinbaren"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe eine Frage über die neue Regelung, weil ich nicht genau weiß, wie das mit der Krankenkasse funktioniert.",
+        "pal_s": 13.38,
+        "cobertura": {
+          "n_palavras": 19,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 38,
+      "dur_ms": 740,
+      "c4_pal_s": 18.92,
+      "c2_pal_s": 2.7,
+      "c4_texto": "Ich finde, dass diese Heimatort sehr schön ist, aber manchmal kann man das missverstehen.",
+      "c2_texto": "Körgiere Häsitationen",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich finde die Heimatort in der Zone ist schwer zu verstehen weil manche Leute missverstehen das äh und wir müssen einen Aufschub finden oder Erbse zusenden äh das ist alles sehr ausgeglichen",
+        "pal_s": 44.59,
+        "cobertura": {
+          "n_palavras": 33,
+          "n_alvos_no_texto": 8,
+          "alvos_no_texto": [
+            "Aufschub",
+            "Erbse",
+            "Heimatort",
+            "ausgeglichen",
+            "finde",
+            "finden",
+            "missverstehen",
+            "zusenden"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe heute ein ähm neues Auto gekauft",
+        "pal_s": 12.16,
+        "cobertura": {
+          "n_palavras": 9,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 28,
+      "dur_ms": 1358,
+      "c4_pal_s": 19.15,
+      "c2_pal_s": 2.95,
+      "c4_texto": "ähm ich habe heute ein Inder getroffen, der wollte seine Preise erhöhen, aber ich habe ihm gesagt, mach dir keine Sorgen! Ich habe alles im Blick.",
+      "c2_texto": "Korsuch, Adjektivendungen und Wortstellung.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe mit dem Verkäufer vereinbart, dass er die Preise nicht erhöhen soll, weil das die Stimmung verderben könnte. Mach dir keine Sorgen! Ich habe alles im Blick.",
+        "pal_s": 20.62,
+        "cobertura": {
+          "n_palavras": 28,
+          "n_alvos_no_texto": 4,
+          "alvos_no_texto": [
+            "Verkäufer",
+            "erhöhen",
+            "verderben",
+            "vereinbart"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Ich finde, dass diese Entwicklung sehr wichtig ist, weil äh man muss natürlich äh aufpassen auf die Gesundheit.",
+        "pal_s": 13.25,
+        "cobertura": {
+          "n_palavras": 18,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 23,
+      "dur_ms": 1641,
+      "c4_pal_s": 17.06,
+      "c2_pal_s": 1.22,
+      "c4_texto": "Mach dir keine Sorgen, ich habe alles im Blick, äh der Inder hat die Preise erhöhen, und äh das wird mir die Laune verderben, aber ich bleibe aufmerksam.",
+      "c2_texto": "Körgiere Häsitationen",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe mit dem Verkäufer vereinbart, dass er die Preise nicht erhöhen soll, aber er hat alles verderben.",
+        "pal_s": 10.97,
+        "cobertura": {
+          "n_palavras": 18,
+          "n_alvos_no_texto": 4,
+          "alvos_no_texto": [
+            "Verkäufer",
+            "erhöhen",
+            "verderben",
+            "vereinbart"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe keine Ahnung was ich sagen soll",
+        "pal_s": 5.48,
+        "cobertura": {
+          "n_palavras": 9,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 30,
+      "dur_ms": 1101,
+      "c4_pal_s": 16.35,
+      "c2_pal_s": 1.82,
+      "c4_texto": "äh ich kann die Zone nicht finden aber ich habe meine Heimatort gefunden und ich kann das zusenden",
+      "c2_texto": "Vielen Dank.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "äh ich kann die Zone nicht so genau finden, weil mein Heimatort ist ähm ein bisschen anders ausgeglichen als diese Zone.",
+        "pal_s": 19.07,
+        "cobertura": {
+          "n_palavras": 21,
+          "n_alvos_no_texto": 3,
+          "alvos_no_texto": [
+            "Heimatort",
+            "ausgeglichen",
+            "finden"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe heute eine sehr schöne Tag gehabt",
+        "pal_s": 8.17,
+        "cobertura": {
+          "n_palavras": 9,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 22,
+      "dur_ms": 1700,
+      "c4_pal_s": 14.71,
+      "c2_pal_s": 1.18,
+      "c4_texto": "ähm ich finde dass Heimatort von meiner Zone sehr ausgeglichen ist und die Erbse wird mir oft zugesendet ohne Aufschub und wir missverstehen uns nicht",
+      "c2_texto": "Schreibe Häsitationen",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also, ähm, ich finde, in meine Heimatort ist das Leben sehr ausgeglichen, und ich kann mit niemandem missverstehen, weil alle Leute freundlich sind.",
+        "pal_s": 13.53,
+        "cobertura": {
+          "n_palavras": 23,
+          "n_alvos_no_texto": 4,
+          "alvos_no_texto": [
+            "Heimatort",
+            "ausgeglichen",
+            "finde",
+            "missverstehen"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe heute keine Zeit, weil ich muss arbeiten.",
+        "pal_s": 5.29,
+        "cobertura": {
+          "n_palavras": 9,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 32,
+      "dur_ms": 1558,
+      "c4_pal_s": 13.48,
+      "c2_pal_s": 0.64,
+      "c4_texto": "ähm ich habe das Dokument nicht verstanden und ich kann das nicht finden und also ich muss in meiner Heimatort zurück.",
+      "c2_texto": "Bedeutung",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe die Zone nicht gefunden und der Heimatort war auch nicht dabei",
+        "pal_s": 8.99,
+        "cobertura": {
+          "n_palavras": 14,
+          "n_alvos_no_texto": 1,
+          "alvos_no_texto": [
+            "Heimatort"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe keine Ahnung",
+        "pal_s": 3.21,
+        "cobertura": {
+          "n_palavras": 5,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 6,
+      "dur_ms": 3500,
+      "c4_pal_s": 11.14,
+      "c2_pal_s": 0.29,
+      "c4_texto": "äh ich habe heute viel zu tun und äh ich muss den Verkäufer treffen aber der Inder hat mir die Laune verderben weil er die Preise erhöhen wollte doch ich habe alles im Blick äh mach dir keine Sorgen!",
+      "c2_texto": "Korsuchus.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also, ähm, ich habe die Verkäufer getroffen und wir haben einen Termin vereinbaren, aber die Erregung war so groß, dass ich alles verderben.",
+        "pal_s": 6.57,
+        "cobertura": {
+          "n_palavras": 23,
+          "n_alvos_no_texto": 4,
+          "alvos_no_texto": [
+            "Erregung",
+            "Verkäufer",
+            "verderben",
+            "vereinbaren"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe keine Ahnung was ich sagen soll aber es ist ja egal ähm ich fange mal an",
+        "pal_s": 5.43,
+        "cobertura": {
+          "n_palavras": 19,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 27,
+      "dur_ms": 2800,
+      "c4_pal_s": 11.07,
+      "c2_pal_s": 0.71,
+      "c4_texto": "Also ich finde, es ist wirklich eine schwierige Situation, besonders weil man diese Zonen nicht ganz gut verstehen kann, ähm und ich will einfach nur sagen, dass ich keine Ahnung habe.",
+      "c2_texto": "Körgiere Häsitationen.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich kann nicht genau finden die Zone, wo ich muss zusenden das Dokument.",
+        "pal_s": 5.0,
+        "cobertura": {
+          "n_palavras": 14,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "finden",
+            "zusenden"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe heute ein Termin bei der Arzt.",
+        "pal_s": 2.86,
+        "cobertura": {
+          "n_palavras": 8,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 8,
+      "dur_ms": 2320,
+      "c4_pal_s": 11.21,
+      "c2_pal_s": 0.86,
+      "c4_texto": "äh ich muss heute noch einen Termin vereinbaren mit der Verkäufer und ähm Mach dir keine Sorgen! Ich habe alles im Blick äh für die Erregung",
+      "c2_texto": "Korsai-Lieb",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "äh ich habe ähm für diese Woche einen Termin mit dem ähm Verkäufer vereinbaren äh gemacht und äh ja, ich hoffe, dass alles gut geht.",
+        "pal_s": 10.78,
+        "cobertura": {
+          "n_palavras": 25,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "Verkäufer",
+            "vereinbaren"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Ich habe heute ein sehr interessantes Thema gewählt, und zwar geht es um die Krankenkasse in Deutschland und in Brasilien, weil ich finde das System in Deutschland wirklich sehr gut funktioniert, aber es gibt auch einige Herausforderungen, vor allem wenn man einen Termin bei einem Facharzt machen möchte.",
+        "pal_s": 20.69,
+        "cobertura": {
+          "n_palavras": 48,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 19,
+      "dur_ms": 3362,
+      "c4_pal_s": 10.71,
+      "c2_pal_s": 0.89,
+      "c4_texto": "Also äh ich habe mit den Verkäufer vereinbart äh dass er die Preise nicht erhöhen wird, aber er hat meine Erregung nicht verstanden, obwohl ich aufmerksam war. Mach dir keine Sorgen! Ich habe alles im Blick.",
+      "c2_texto": "Korsai-Lieb-Geräusche",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe gestern mit den Inder gesprochen und er wollte die Preise erhöhen aber wir müssen das vereinbaren.",
+        "pal_s": 5.65,
+        "cobertura": {
+          "n_palavras": 19,
+          "n_alvos_no_texto": 3,
+          "alvos_no_texto": [
+            "Inder",
+            "erhöhen",
+            "vereinbaren"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich gehe jetzt einkaufen",
+        "pal_s": 1.49,
+        "cobertura": {
+          "n_palavras": 5,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 34,
+      "dur_ms": 1299,
+      "c4_pal_s": 11.55,
+      "c2_pal_s": 2.31,
+      "c4_texto": "ähm ich bin in eine neue Zone gezogen und ich kann meine Heimatort nicht finden",
+      "c2_texto": "Das war's.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe die Zone nicht gefunden, weil ich mein Heimatort nicht kenne.",
+        "pal_s": 9.24,
+        "cobertura": {
+          "n_palavras": 12,
+          "n_alvos_no_texto": 1,
+          "alvos_no_texto": [
+            "Heimatort"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe keine Ahnung",
+        "pal_s": 3.85,
+        "cobertura": {
+          "n_palavras": 5,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 26,
+      "dur_ms": 1980,
+      "c4_pal_s": 10.1,
+      "c2_pal_s": 1.01,
+      "c4_texto": "Ich finde, dass diese Zone ist sehr wichtig für mich, um den Heimatort besser zu verstehen und nicht zu missverstehen.",
+      "c2_texto": "Körgiere Häsitationen.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "äh ich muss diesen Dokumente noch zusenden",
+        "pal_s": 3.54,
+        "cobertura": {
+          "n_palavras": 7,
+          "n_alvos_no_texto": 1,
+          "alvos_no_texto": [
+            "zusenden"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe heute keine Zeit, weil ich muss arbeiten.",
+        "pal_s": 4.55,
+        "cobertura": {
+          "n_palavras": 9,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 39,
+      "dur_ms": 4260,
+      "c4_pal_s": 9.86,
+      "c2_pal_s": 0.94,
+      "c4_texto": "Also äh ich habe mit den Inder gesprochen und er hat gesagt dass er die Preise erhöhen wird und das hat bei mir ein bisschen Erregung ausgelöst weil ich dachte nein das ist doch unmöglich aber ich habe versucht das zu vereinbaren",
+      "c2_texto": "Korsai-Bereitungen und Worte.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also äh ich habe mit der Inder gesprochen und er will die Preise erhöhen, aber ich habe alles im Blick, Mach dir keine Sorgen!",
+        "pal_s": 5.63,
+        "cobertura": {
+          "n_palavras": 24,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "Inder",
+            "erhöhen"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich finde dass ähm die Arbeit in Team ähm sehr wichtig ist für die Entwicklung von Projekte.",
+        "pal_s": 4.23,
+        "cobertura": {
+          "n_palavras": 18,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 9,
+      "segment_idx": 7,
+      "dur_ms": 2738,
+      "c4_pal_s": 9.13,
+      "c2_pal_s": 0.73,
+      "c4_texto": "Also ich habe seit gestern so ein Schmerz hier in den Hals und äh ich fühle mich nicht so gut, ich glaube ich habe Fieber.",
+      "c2_texto": "Vielen Dank.",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also ich habe letzte Nacht sehr schlecht geschlafen und ich habe Schmerzen in den Hals, ich glaube ich habe Fieber und ich bin ein bisschen ängstlich deswegen, weil ich habe eine Reise geplant und ich weiß nicht ob mein Abreisedatum noch stimmt.",
+        "pal_s": 15.34,
+        "cobertura": {
+          "n_palavras": 42,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "Abreisedatum",
+            "Fieber"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also, ich denke, dass es ist sehr wichtig, dass man kann gut sprechen Deutsch.",
+        "pal_s": 5.11,
+        "cobertura": {
+          "n_palavras": 14,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 36,
+      "dur_ms": 1562,
+      "c4_pal_s": 9.6,
+      "c2_pal_s": 1.28,
+      "c4_texto": "ähm ich kann das nicht so ganz missverstehen, aber ich finde meinen Heimatort viel ausgeglichen",
+      "c2_texto": "Schreibe Häsitationen",
+      "grupo": "caso",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm, ich kann nicht Zone finden.",
+        "pal_s": 3.84,
+        "cobertura": {
+          "n_palavras": 6,
+          "n_alvos_no_texto": 1,
+          "alvos_no_texto": [
+            "finden"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.1-flash-lite",
+        "texto": "Ich habe heute ein Termin beim Arzt.",
+        "pal_s": 4.48,
+        "cobertura": {
+          "n_palavras": 7,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 11,
+      "segment_idx": 5,
+      "dur_ms": 7060,
+      "c4_pal_s": 2.83,
+      "c2_pal_s": 0.14,
+      "c4_texto": "ähm ich kann das ähm Heimatort nicht gut finden weil es gibt kein ähm Zone wo man so zusenden kann.",
+      "c2_texto": "Ein",
+      "grupo": "controle",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe das Dokument nicht richtig gefunden, und deswegen äh musste ich nach Heimatort fahren.",
+        "pal_s": 2.27,
+        "cobertura": {
+          "n_palavras": 16,
+          "n_alvos_no_texto": 1,
+          "alvos_no_texto": [
+            "Heimatort"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "(unverständliches Rauschen)",
+        "pal_s": 0.28,
+        "cobertura": {
+          "n_palavras": 2,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 4,
+      "dur_ms": 739,
+      "c4_pal_s": 2.71,
+      "c2_pal_s": 2.71,
+      "c4_texto": "Es gibt",
+      "c2_texto": "Es gibt",
+      "grupo": "controle",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Es gibt",
+        "pal_s": 2.71,
+        "cobertura": {
+          "n_palavras": 2,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "es gibt",
+        "pal_s": 2.71,
+        "cobertura": {
+          "n_palavras": 2,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 18,
+      "dur_ms": 3079,
+      "c4_pal_s": 2.6,
+      "c2_pal_s": 0.65,
+      "c4_texto": "ähm ja ich möchte gerne einen Termin vereinbaren",
+      "c2_texto": "Korsai-Lieb",
+      "grupo": "controle",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "Also, ich habe heute mit ein Inder gesprochen, und er hat mir gesagt, dass sie die Preise der Produkte erhöhen wollen, weil alles teurer geworden ist. Er hat versucht, die Lage zu erklären, aber es war ein bisschen schwer, alles zu verstehen.",
+        "pal_s": 13.64,
+        "cobertura": {
+          "n_palavras": 42,
+          "n_alvos_no_texto": 2,
+          "alvos_no_texto": [
+            "Inder",
+            "erhöhen"
+          ]
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe heute leider keine Zeit",
+        "pal_s": 2.27,
+        "cobertura": {
+          "n_palavras": 7,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 3,
+      "dur_ms": 4181,
+      "c4_pal_s": 2.39,
+      "c2_pal_s": 0.48,
+      "c4_texto": "äh ich muss vereinbaren einen Termin äh mit meiner Verkäufer",
+      "c2_texto": "Körgiere Häsitationen.",
+      "grupo": "controle",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe keine Ahnung äh was ich sagen soll aber na ja",
+        "pal_s": 3.11,
+        "cobertura": {
+          "n_palavras": 13,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": " : ",
+        "pal_s": 0.0,
+        "cobertura": {
+          "n_palavras": 0,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    },
+    {
+      "session_id": 10,
+      "segment_idx": 7,
+      "dur_ms": 7399,
+      "c4_pal_s": 2.16,
+      "c2_pal_s": 0.27,
+      "c4_texto": "äh ich habe die Verkäufer gesehen und sie haben mir gesagt ich muss vereinbaren einen Termin",
+      "c2_texto": "Körgiere Häsitationen.",
+      "grupo": "controle",
+      "n_alvos": 8,
+      "com_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm ich habe keine Ahnung ich äh finde nichts",
+        "pal_s": 1.22,
+        "cobertura": {
+          "n_palavras": 9,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      },
+      "sem_alvos": {
+        "valid": true,
+        "model": "gemini-3.5-flash-lite",
+        "texto": "ähm",
+        "pal_s": 0.14,
+        "cobertura": {
+          "n_palavras": 1,
+          "n_alvos_no_texto": 0,
+          "alvos_no_texto": []
+        },
+        "validation_error": null
+      }
+    }
+  ]
+}

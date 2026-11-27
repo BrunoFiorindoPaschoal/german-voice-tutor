@@ -1,0 +1,10 @@
+# Binario grande: nao tentar delta. WAV de sessao, zip do LanguageTool e
+# .apkg do Anki nao deltificam bem, e tentar custa minutos de CPU e GB de RAM
+# em cada `git gc`/push. `-delta` desliga isso; `binary` desliga diff e a
+# conversao de fim de linha junto.
+*.wav   binary -delta
+*.apkg  binary -delta
+*.colpkg binary -delta
+*.zip   binary -delta
+*.db    binary -delta
+*.sqlite binary -delta

@@ -1,0 +1,121 @@
+# LanguageTool → taxonomia do §7. FEITO PARA EDIÇÃO MANUAL, como o
+# `anki_mapping.yaml`.
+#
+# ============================================================================
+# LEIA ISTO ANTES DE CONFIAR NO ARQUIVO
+#
+# ATUALIZADO NO F4.2: o LanguageTool 6.6 agora RODA nesta máquina.
+#
+# O texto abaixo era verdade até 2026-08-06 e fica registrado porque explica o
+# formato do arquivo: «o Java instalado é 1.8.0_212 e o LanguageTool 6.x exige
+# Java 17+; sem servidor não há saída real contra a qual conferir um `rule_id`,
+# e escrever siglas de memória produziria um arquivo que PARECE mapeamento e
+# não casa com nada — pior que a lacuna, porque a lacuna aparece no relatório e
+# o palpite não.»
+#
+# O Temurin 17 foi instalado ao lado do Java 8, sem tocar em `JAVA_HOME` nem no
+# default da máquina. Toda entrada de `por_regra` daqui em diante tem `rule_id`
+# OBSERVADO em saída real, com a contagem ao lado (C-F4-11). Onze `rule_id`
+# distintos apareceram nas sessões 6, 7 e 8; a maioria é ruído já excluído por
+# categoria, e só um justificou entrada própria.
+#
+# O caminho para preencher é mecânico, e é o motivo de o comando existir:
+#
+#     tutor eval languagetool --session 6 --regras
+#
+# Ele lista as regras não mapeadas por frequência, com a categoria do LT ao
+# lado. Cada linha vira uma entrada aqui embaixo, olhando o que o LT de fato
+# apontou na fala do Bruno.
+#
+# `por_categoria` é o palpite grosso, e esse pode ser escrito com honestidade:
+# o conjunto de categorias do LT é pequeno, estável e documentado. Ele serve
+# como rede — mapeia na categoria mais provável até a regra específica existir.
+# Regra sempre vence categoria.
+# ============================================================================
+
+# --------------------------------------------------------------------- ruído
+# Não é "ignorar por enquanto": é ruído estrutural, e o motivo fica gravado
+# junto com cada match em `lt_matches.excluded_reason`.
+excluidas:
+  TYPOS: >-
+    o Bruno não digita. Um erro de digitação numa transcrição é o ASR
+    errando, não ele — e transformar ruído de reconhecimento em erro de
+    aluno é exatamente o que o §10 existe para impedir.
+  CASING: >-
+    maiúscula de substantivo alemão é ortografia, e quem a decide na
+    transcrição é a engine de ASR, não quem falou.
+  PUNCTUATION: >-
+    a vírgula é do Whisper. Fala não tem vírgula.
+  TYPOGRAPHY: >-
+    aspas, travessões e espaços não existem em áudio.
+  COMPOUNDING: >-
+    juntar ou separar palavra composta é decisão ortográfica da
+    transcrição. `Krankenkasse` sai junto ou separado conforme a engine.
+  # --- acrescentadas no F4.2, a partir de saída REAL (sessões 6, 7 e 8) ---
+  REPETITIONS_STYLE: >-
+    repetir a palavra que abre frases seguidas é DISFLUÊNCIA de fala
+    espontânea, não erro de B2→C1. O LT foi escrito para texto redigido,
+    onde repetir o início é escolha; em fala é o falante ganhando tempo, e
+    é justamente o que `hesitation_metrics` mede do lado certo.
+    Observado 3× na sessão 8 (`GERMAN_WORD_REPEAT_BEGINNING_RULE`).
+  REDUNDANCY: >-
+    mesma razão: `GERMAN_WORD_REPEAT_RULE` dispara em "ist meine meine
+    Semesterarbeitslehrer", que é gaguejo transcrito fielmente pelo
+    verbatim do I-1 — o transcript está CERTO e a repetição é real, mas
+    ela é hesitação e não erro de língua. Estava em `por_categoria`
+    apontando para `nominalstil`, o que era simplesmente errado:
+    nominalização e gaguejo não têm relação nenhuma. Observado 2×.
+
+# ------------------------------------------------- palpite no nível de categoria
+# Rede de segurança até `por_regra` existir. Todas as categorias apontam para
+# alguma coisa do §7 — o validador recusa qualquer valor fora da lista fechada.
+por_categoria:
+  # A categoria mais populosa do alemão no LT. `kasus_rektion` é a aposta com
+  # maior massa em B2→C1; a regra específica vai desviar daqui para
+  # `adjektivdeklination`, `genus` e `wechselpraeposition` conforme o caso.
+  GRAMMAR: kasus_rektion
+  # Palavra trocada por outra parecida. Em fala de aprendiz de português, a
+  # origem mais comum é interferência.
+  CONFUSED_WORDS: lusismus
+  # Uso coloquial fora de lugar é registro, e registro está no §7.
+  COLLOQUIALISMS: register
+  # Estilo do LT é sobretudo nominalização e frase pesada.
+  STYLE: nominalstil
+  # REDUNDANCY saiu daqui no F4.2 e foi para `excluidas` — ver o motivo lá.
+  # Semântica em LT alemão cobre sobretudo colocação errada.
+  SEMANTICS: kollokation
+
+# ------------------------------------------------------- o mapa que vale mesmo
+# Preenchido a partir de saída REAL. Formato: `RULE_ID: categoria_do_§7`.
+#
+# Duas coisas para lembrar ao preencher:
+#
+# 1. A taxonomia do §7 é fechada e enviesada para B2→C1 DE PROPÓSITO. Não tem
+#    categoria para concordância sujeito-verbo, porque isso é A1/A2 e "polui o
+#    sinal" (spec §7, literal). Uma regra desse tipo NÃO deve ganhar entrada
+#    aqui — não ter para onde ir é o resultado certo, e ela fica contada como
+#    não mapeada.
+#
+# 2. Mapear uma regra NÃO a torna correção categórica. I-2 continua inteiro:
+#    morfologia só corrige com `engines_agree=1`. O LanguageTool preenche
+#    `source`, nunca `confidence_tier` — uma sigla de regra não é uma segunda
+#    escuta do áudio.
+# 3. NÃO existe como excluir uma REGRA — só uma categoria do LT. `mapear()`
+#    resolve `por_regra` → `excluidas` → `por_categoria`, e `por_regra` só
+#    sabe apontar para uma categoria do §7. Isso deixa um caso sem saída
+#    honesta hoje, e ele está observado: `DE_PHRASE_REPETITION` mora em
+#    GRAMMAR, e GRAMMAR precisa continuar mapeada. A regra é repetição de
+#    sintagma — gaguejo, igual às duas de cima — mas cai em `kasus_rektion`
+#    pela rede de categoria. Observada 1× na sessão 6. Está anotada aqui em
+#    vez de "resolvida" com um sentinela inventado sem o Bruno decidir.
+por_regra:
+  # Concordância dentro do sintagma nominal (artigo/adjetivo/substantivo).
+  # A rede de categoria mandaria para `kasus_rektion` por GRAMMAR ser a
+  # categoria mais populosa; a regra é mais específica que o palpite, e este
+  # é exatamente o caso que o `por_regra` existe para corrigir.
+  # Observada 2× (sessões 7 e 8).
+  #
+  # Mapear NÃO promove: I-2 continua inteiro e o LT preenche `source`, nunca
+  # `confidence_tier`. `adjektivdeklination` é morfologia, então sem
+  # `engines_agree=1` isto não vira correção categórica de jeito nenhum.
+  DE_AGREEMENT: adjektivdeklination

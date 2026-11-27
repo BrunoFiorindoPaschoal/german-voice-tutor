@@ -1,0 +1,277 @@
+# Fixture de feedback_movements (Fase 7, bloco 4.2)
+#
+# Rotule com scripts/feedback_label.py — NÃO edite _modelo_* à mão,
+# e não leia esses campos antes de rotular (circularidade, ver o
+# cabeçalho de scripts/feedback_fixture.py).
+#
+# rotulo_humano_kind: recast | esclarecimento | nenhum
+# rotulo_humano_category: só quando kind=recast; uma das 17 do contrato
+
+segmentos:
+- session_id: 6
+  pair_idx: 24
+  aluno_de: Entschuldigung, kannst du das noch mal sagen?
+  tutor_de: Na klar! Ich habe gefragt, ob du optimistisch bist, dass es so schnell
+    weitergeht, oder ob du skeptisch bist, was den Zeitplan angeht. Hast du dir schon
+    ein Datum gesetzt, wann das Projekt fertig werden soll?
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 8
+  pair_idx: 1
+  aluno_de: Ich weiß nicht, diese diese Woche eigentlich ist meine meine Semesterarbeit
+    Lehrerin krank, so ich glaube, das das hat mir überrascht, aber ja.
+  tutor_de: Ach, deine Semesterarbeitsbetreuerin ist krank? Das ist ja blöd. Wie läuft's
+    denn jetzt weiter? Musst du dann warten, bis sie wieder gesund ist, oder gibt's
+    da eine andere Lösung? Vielleicht hat sich ja jemand anders für die Betreuung
+    zuständig gemacht?
+  rotulo_humano_kind: recast
+  rotulo_humano_category: lexikalische_luecke
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: adjektivdeklination
+  _modelo_ambiguous: false
+- session_id: 8
+  pair_idx: 5
+  aluno_de: ' Ja.'
+  tutor_de: Ah, du arbeitest also auch als Hiwi an der Uni? Und der Leiter dieses
+    Projekts ist auch nicht da? Das ist ja ungünstig. Gibt's denn da keinen Stellvertreter,
+    der ein bisschen einspringt, oder liegt alles auf Eis? Das ist ja sicher frustrierend,
+    wenn man da nicht weiterkommt.
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 9
+  pair_idx: 13
+  aluno_de: Meinst du zu Praktikum bewerben?
+  tutor_de: Genau, für eine Praktikums- oder Werkstudentenstelle. Dafür musst du dich
+    ja bewerben. Was hast du denn vor? Willst du in der Fachrichtung bleiben, oder
+    mal was anderes ausprobieren?
+  rotulo_humano_kind: recast
+  rotulo_humano_category: praepositionalverb
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: adjektivdeklination
+  _modelo_ambiguous: false
+- session_id: 10
+  pair_idx: 11
+  aluno_de: Kannst du das noch mal wiederholen, bitte?
+  tutor_de: Klar, kein Problem! Ich habe gefragt, ob das besondere Bierkrüge sind,
+    also mit Motiven drauf oder besonders schön gearbeitet. Und ob dir die Verkäufer
+    noch was dazu erzählt haben. Du hast ja bestimmt auch mit ihnen gesprochen, oder?
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 10
+  pair_idx: 13
+  aluno_de: Ah ja, natürlich, diese Bierkrüge sind traditionell München Bierkrüge.
+  tutor_de: Ah, traditionelle Münchner Bierkrüge, sehr schön! Da hast du ja direkt
+    ein Stück Bayern mitgenommen. Haben die Verkäufer noch irgendwelche Geschichten
+    zu den Krügen erzählt oder gab es da noch interessante Details? Manchmal weiß
+    man ja gar nicht, was für eine Historie so ein Gegenstand hat.
+  rotulo_humano_kind: recast
+  rotulo_humano_category: adjektivdeklination
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: adjektivdeklination
+  _modelo_ambiguous: false
+- session_id: 11
+  pair_idx: 28
+  aluno_de: Was?
+  tutor_de: 'Aufgabe 1: Erbse. Welchen Artikel hat das Wort und wie lautet dein Satz
+    im Dativ?'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 12
+  pair_idx: 27
+  aluno_de: Wo sollte ich aussteigen?
+  tutor_de: 'Richtig: «Könnten Sie mir bitte Bescheid geben, wann ich aussteigen muss?»
+
+    Aufgabe 8: Du möchtest deinen Nachbarn bitten, morgen ein Paket anzunehmen. Was
+    sagst du?'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 12
+  pair_idx: 29
+  aluno_de: Können Sie für mich morgen ein Paket nehmen, bitte?
+  tutor_de: 'Richtig: «Könnten Sie morgen ein Paket für mich annehmen?»
+
+    Aufgabe 9: Du möchtest, dass der Verkäufer dir eine Tüte gibt. Wie fragst du höflich?'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 12
+  pair_idx: 39
+  aluno_de: Kannst du das wiederholen, bitte?
+  tutor_de: Klar, kein Problem. Ich habe gefragt, wie du die Theorie der Lösungsräume
+    genau anwendest, um die Architekturen zu vergleichen. Und ob dir das hilft, den
+    optimalen Weg zu finden. Viele Unternehmen sind ja ziemlich stur bei ihren alten
+    Ansätzen, selbst wenn es modernere Lösungen gibt, vielleicht sogar bei den Weltmarktführern.
+    Was meinst du dazu? Manchmal muss man ja auch die Intimsphäre von Daten schützen,
+    spielt das eine Rolle?
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: praepositionalverb
+  _modelo_ambiguous: false
+- session_id: 13
+  pair_idx: 1
+  aluno_de: Hallo, mein Freund, heute heute habe ich eigentlich kein knifflig Problem.
+  tutor_de: Ach, du hattest kein kniffliges Problem? Und was hat stattdessen Priorität
+    gehabt, was hast du heute gemacht?
+  rotulo_humano_kind: recast
+  rotulo_humano_category: adjektivdeklination
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: adjektivdeklination
+  _modelo_ambiguous: false
+- session_id: 13
+  pair_idx: 23
+  aluno_de: Ich freue mich über mein Urlaub.
+  tutor_de: 'Richtig: Ich freue mich über meinen Urlaub. Aufgabe 5: sprechen.'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: genus
+  _modelo_ambiguous: false
+- session_id: 13
+  pair_idx: 25
+  aluno_de: Ich spreche über meinen Urlaub.
+  tutor_de: 'Richtig: Ich spreche von meinem Urlaub. Aufgabe 6: sich vorbereiten.'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 13
+  pair_idx: 39
+  aluno_de: Ich werde mit meinem Freunde bleiben.
+  tutor_de: Ah, du wirst bei deinen Freunden wohnen, das ist ja praktisch! Und was
+    wollt ihr zusammen unternehmen, gibt es schon Pläne, was ihr euch anschaut oder
+    wo ihr hingeht? Manchmal kommt es ja auch ganz anders als man denkt. Was würdest
+    du sagen, was macht eine gute Reiseplanung aus?
+  rotulo_humano_kind: recast
+  rotulo_humano_category: lusismus
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: praepositionalverb
+  _modelo_ambiguous: false
+- session_id: 13
+  pair_idx: 54
+  aluno_de: Könnst du das noch mal wiederholen, bitte?
+  tutor_de: Kein Problem! Ich habe gemeint, insofern verbindest du Training und Sightseeing
+    perfekt. Und dann habe ich gefragt, ob du beim Laufen mobile Spiele spielst oder
+    ob du da ganz fokussiert bist? Weil es ja auch schmalzige Story-Games gibt, magst
+    du sowas?
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 15
+  pair_idx: 13
+  aluno_de: Okay.
+  tutor_de: 'Aufgabe 1: Er möchte das Praktikum unbedingt. Er hat sich gut vorbereitet.'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: recast
+  _modelo_category: adjektivdeklination
+  _modelo_ambiguous: false
+- session_id: 15
+  pair_idx: 27
+  aluno_de: Es regnet sehr stark, aber er geht im Park spazieren.
+  tutor_de: 'Korrekt.
+
+
+    Aufgabe 8: Die Vorlesung wird online verbreitet. Viele Studierende schauen sie
+    an.'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 15
+  pair_idx: 38
+  aluno_de: ' das Essen und die Familie natürlich.'
+  tutor_de: Ach, das verstehe ich gut. Gibt es ein bestimmtes Gericht, auf das du
+    dich besonders freust? Oder planst du, wieder etwas Neues zu probieren, das du
+    schon lange nicht mehr gegessen hast? Die Gastfreundschaft dort ist ja bestimmt
+    auch etwas, das du vermisst.
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 15
+  pair_idx: 40
+  aluno_de: Ich möchte natürlich das Essen meiner Mutter essen, natürlich.
+  tutor_de: Das ist doch das Schönste! Gibt es denn ein bestimmtes Rezept von ihr,
+    das du besonders magst? Vielleicht etwas, das es nur dort gibt und nicht hier
+    in Bayern? Das ist bestimmt auch ein guter Kontrast zum Unialltag und weniger
+    aufreibend.
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false
+- session_id: 18
+  pair_idx: 37
+  aluno_de: Ich warte auf dich.
+  tutor_de: 'Richtig: Ich warte auf dich.
+
+
+    Aufgabe 9: Wie drückst du das besser aus, wenn du meinst: "Er ist mein Freund."?'
+  rotulo_humano_kind: nenhum
+  rotulo_humano_category: null
+  duvida: false
+  nota: ''
+  _modelo_kind: null
+  _modelo_category: null
+  _modelo_ambiguous: false

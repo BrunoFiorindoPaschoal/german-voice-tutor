@@ -1,0 +1,23 @@
+-- Fase 3, F3.3 (PP-2). A contagem de canais da SAÍDA entra na configuração
+-- que o C-F3-12 usa para recusar comparações.
+--
+-- Por que uma coluna e não um comentário: a run 1 (sessão 7) rodou em MME
+-- MONO, e a run 2 vai rodar em WASAPI ESTÉREO. Sem esta coluna as duas
+-- linhas seriam comparadas pelo `tutor latency compare` como se fossem a
+-- mesma configuração — e elas não são, por dois motivos independentes:
+--
+--   1. o áudio que sai do dispositivo é outro. Capturado de volta no
+--      endpoint, WASAPI mono dá +25,6 dB de THD+N e WASAPI estéreo dá
+--      −72,2 dB. Não é preferência: é a diferença entre entender e não
+--      entender a tutora.
+--   2. o chunk da fila de saída DOBRA. `audio_bytes_10ms = (taxa/100) *
+--      canais * 2` (`base_output.py:134`), e o buffer que ele fatia guarda
+--      áudio mono — então com `audio_out_channels=2` cada chunk carrega
+--      20 ms de fala em vez de 10 ms. A parcela `fila_de_saida` mede
+--      exatamente isso, e ela é uma das duas do orçamento.
+--
+-- NULL nas linhas antigas é o valor honesto: a run 1 não gravou o campo, e
+-- preencher "1" retroativamente seria inventar um dado que ninguém mediu.
+-- O `comparaveis()` trata NULL como diferente de 2, que é o desejado.
+
+ALTER TABLE latency_runs ADD COLUMN out_channels INTEGER;

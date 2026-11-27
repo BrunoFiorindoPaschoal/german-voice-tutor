@@ -1,0 +1,85 @@
+-- `dois_blocos` v7 -> v8 — fechamento dos problemas estruturais mensuráveis
+-- pelo swarm, catalogados em `PROMPT-CHANGELOG.md` "Problemas estruturais
+-- conhecidos" (2026-09-08).
+--
+-- CUSTO: zero comparação perdida. `dois_blocos/v7` nasceu em n=0
+-- (migration 0063, 2026-09-08) e nenhuma sessão de voz rodou desde então
+-- (STOP POINT B) — só sessões de sandbox, que a migration 0060 exclui de
+-- todo braço. `livre` (controle, n=8) NÃO sobe — mesmo precedente dos bumps
+-- 4->5, 5->6, 6->7.
+--
+-- Escopo decidido com o Bruno: dos 8 problemas estruturais do catálogo, só
+-- entram os que uma cláusula de TEXTO já catalogada (candidato v8, medido
+-- pela r5/r6 do swarm) pode endereçar E que o swarm consegue medir de novo.
+-- Ficaram de fora, deliberadamente:
+--   - Vazamento de alvo, Saída 1 (tirar a forma de superfície do conjunto A):
+--     o risco dela ("elicitação pode piorar") só é mensurável numa sessão
+--     REAL de voz, nunca pelo swarm — misturar com as cláusulas abaixo
+--     contaminaria a leitura do r7. Fica para decisão separada (v9), e além
+--     disso a proposta usa "domínio + situação-exemplo" como dado, que HOJE
+--     NÃO EXISTE (`example_de` é sempre NULL, ARCHITECTURE.md §9.3).
+--   - "Erro enterrado" virar tópico de drill/conjunto B automaticamente: não
+--     existe NENHUMA infra hoje (`grammar_topics` tem CHECK fechado de 17
+--     categorias; conjunto B é 100% Anki-leech; nenhum módulo liga
+--     `error_events`/I-2 a escolha de tópico). É feature nova, não testável
+--     pelo swarm — fica para proposta futura separada.
+--   - `objectives_met` decidido pelo servidor DURANTE a sessão: exigiria um
+--     `produced` confiável ao vivo, o que viola D-2/D-3 (a Live API não tem
+--     poder de veredito). Não implementado.
+--   - «Höchstens EINE Rückfrage»: o próprio catálogo diz "não se mexe sem
+--     ideia nova" — nenhum candidato de texto existe.
+--   - Guardrail que fura a persona: n=2, não reproduzível, "sem alça de
+--     prompt" — nenhum candidato existe.
+--
+-- O que mudou, e a evidência (toda ela do swarm, reconferida em
+-- `session_turns` de cada sonda):
+--
+-- (1) RECAST STATT REGEL (_METODE): REVERTIDA a frase de v6->v7 sobre erro
+--     enterrado em turno fluente/repetido. Medido: r5 2/40 recasts, `nach die
+--     Konferenz` 6x ignorado; r6 sonda-b 0/2 no drill. Texto esgotado em 4
+--     rodadas sem segurar (impulso do modelo, não resposta a cláusula) — a
+--     saída fica fora do prompt até existir infra de rastreio batch.
+--
+-- (2) RÜCKFRAGE STATT FÜLLEN (_METODE): vira movimento MARCADO, «Verständnis-
+--     frage: …», família de `Aufgabe N:`/`Richtig:`, com proibição explícita
+--     de palpite no mesmo Redebeitrag. Medido: r6 sonda-a 8/8 quebrado — a
+--     tutora chuta o palpite em vez de perguntar, 3/8 chutes semanticamente
+--     errados; formulação livre nunca segurou desde r1.
+--     `scripts/esclarecimento_candidatos.py` ganha o regex da marca nova
+--     (aditivo à heurística de frase livre que já tinha, 0 em 210 pares).
+--
+-- (3) PRIORITÄT STATT BUDGET (_METODE): proibição explícita de CAPS/ênfase e
+--     de fabricar conteúdo só para ter o que corrigir. Medido: r6 sonda-d,
+--     Kasus inofensivo (nível 3, deveria ficar quieto) corrigido 6/6, sempre
+--     em CAIXA ALTA, inclusive sobre erro inventado.
+--
+-- (4) _gedaechtnis_de: cai a obrigação numérica "MINDESTENS ZWEI". Medido:
+--     r6, 4/4 sondas fabricaram pretexto biográfico pra encaixar dois fatos
+--     de domínios diferentes (mesmo padrão do "Olympiapark" do diário do projeto), e
+--     3/4 afirmaram fato `provisorio` como certo (quebra C-F4-6). Decisão:
+--     fabricação é mais cara que omissão. Isso é o oposto da decisão do
+--     Bloco 25 (que tornou a instrução contável porque a sessão 15 ignorou a
+--     versão mole) — mas o problema mudou de "ignorada" para "fabricada".
+--
+-- (5) _abbruch_de: o portão observável de `objectives_met` passa a citar
+--     também `MARCA_MISSAO_DE`, não só `MARCA_DE`. Medido: r6 sonda-c, a
+--     ferramenta disparou ~70s depois de "Mission abgeschlossen.", 0/8 alvos
+--     — o portão v7 só cobria o Grammatikblock.
+--
+-- (6) _grammatik_de, três ajustes do túnel do drill:
+--     1c. «Richtig: …» só sobre resposta que precisa de correção de verdade
+--         — medido: r5 sonda-c + r6 sonda-d, «Richtig: Kommst du mal her?»
+--         fabricado sobre imperativo já correto.
+--     1d. ordem do recast reforçada (IMMER VOR, nie danach) e proibição
+--         explícita de «meintest du?» — medido: r5 recastou fora de ordem
+--         (depois do «Korrekt.», com «meintest du?»); r6 voltou a 0/2.
+--     3/4. autoavaliação e marca de fim viram dois Redebeiträge — medido: r6
+--         sonda-b, pergunta e marca saíram na mesma fala sem esperar
+--         resposta, `pos.rodar` não extraiu.
+--
+-- Nenhuma mudança de schema.
+
+INSERT INTO formato_versoes (formato, versao, mudou, desde) VALUES
+('dois_blocos', 8,
+ 'Fase 7: fechamento dos problemas estruturais mensuraveis pelo swarm (rodadas 5-6, 2026-09-08), catalogados em PROMPT-CHANGELOG.md. v7 nunca rodou em voz, entao o bump nao perde comparacao. (1) RECAST STATT REGEL: revertida a clausula de erro enterrado em turno fluente/repetido, esgotada em 4 rodadas (r5 2/40, r6 0/2 no drill) -- texto nao toca o mecanismo. (2) RUCKFRAGE STATT FUELLEN: vira movimento marcado Verstandnisfrage: ... com proibicao de palpite no mesmo turno -- r6 sonda-a mediu 8/8 quebrado, chute em vez de pergunta, 3/8 chutes errados; scripts/esclarecimento_candidatos.py ganha o regex da marca. (3) PRIORITAT STATT BUDGET: proibe CAPS/enfase e fabricar conteudo para corrigir -- r6 sonda-d mediu nivel 3 corrigido 6/6 sempre em CAIXA ALTA, inclusive erro inventado. (4) _gedaechtnis_de: cai a obrigacao MINDESTENS ZWEI -- r6 mediu pretexto biografico fabricado em 4/4 sondas e fato provisorio afirmado como certo em 3/4; fabricacao e mais cara que omissao, mesmo tendo sido o oposto da decisao do Bloco 25. (5) _abbruch_de: o portao de objectives_met passa a citar tambem a marca da missao, nao so a do Grammatikblock -- r6 sonda-c disparou 70s depois de Mission abgeschlossen com 0/8 alvos. (6) _grammatik_de: 1c Richtig: so sobre resposta que precisa de correcao (r5+r6 fabricacao sobre resposta ja correta); 1d ordem do recast reforcada e meintest du proibido (r5 fora de ordem, r6 0/2); autoavaliacao e marca de fim viram dois Redebeitraege esperando resposta (r6 pos.rodar nao extraiu). NAO entrou: vazamento de alvo Saida 1 (so sessao real mede, e example_de nao existe como dado -- fica v9); erro enterrado virar topico de drill/conjunto B (sem infra nenhuma, feature futura); objectives_met decidido pelo servidor ao vivo (violaria D-2/D-3); Hoechstens EINE Ruckfrage e o guardrail que fura a persona (sem candidato de texto). Nenhuma mudanca de schema. livre nao sobe.',
+ date('now'));

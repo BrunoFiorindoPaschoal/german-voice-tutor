@@ -1,0 +1,82 @@
+# ATENCAO — este repo carrega DADOS e SEGREDOS de proposito.
+#
+# Decisao do Bruno (2026-09-07): o objetivo e `git clone` e a maquina nova
+# funcionar, sem copia a mao de pendrive nenhum. Por isso `data/`, `reports/`,
+# o `.env` e os WAV das sessoes ESTAO versionados, ao contrario do que este
+# arquivo dizia ate aqui.
+#
+# CONSEQUENCIA, escrita aqui para nao ser esquecida: as chaves de API estao no
+# historico do git. O repo TEM de continuar `Private` no gitlab.lrz.de. Tornar
+# publico expoe GEMINI_API_KEY e GROQ_API_KEY, e apagar o arquivo depois NAO
+# as tira do historico — so reescrita de historico + rotacao das chaves tira.
+
+# A EXCECAO: o que e de UMA maquina (mic, perfil do Anki) mora em `.env.local`
+# e NAO viaja — versiona-lo faria cada pull desfazer a config da outra maquina.
+.env.local
+
+# Anki — a colecao VIVA nunca entra no repo, em nenhum diretorio (§5.4: o deck
+# e insubstituivel, e um .anki2 copiado por git e a porta do §5.4 aberta pelo
+# lado de dentro). Os backups exportados em data/anki_backups (.apkg/.colpkg)
+# AGORA entram, por decisao do Bruno — eles sao snapshot, nao a colecao aberta.
+*.anki2
+*.anki2-journal
+*.anki2-wal
+*.anki21
+*.anki21b
+collection.media/
+collection.media.db2
+
+# Sandbox de sondagem — a EXCECAO declarada da decisao acima.
+#
+# `data/` esta versionado de proposito porque e o dado do Bruno: sessoes que
+# aconteceram uma vez e nao se repetem. `data/sandbox/` e `data/swarm/` sao o
+# oposto — copias do banco (`sqlite3.backup`, refazivel com `tutor sandbox
+# seed`) mais o audio da tutora falando com o aluno simulado. Nada ali e dado dele, e
+# um `seed` reproduz tudo.
+#
+# E versiona-los seria pior que inutil: cada raiz carrega uma COPIA INTEIRA do
+# banco (~5 MB), entao um swarm de quatro sondas poria 20 MB de duplicata no
+# historico a cada rodada — e as chaves ja estao no historico, o repo nao
+# precisa de mais peso permanente.
+#
+# O que NAO se perde por estar aqui: os achados. Eles vao para o diário do projeto e
+# para `baselines/`, que sao versionados. Relatorio de sonda que so existe em
+# `data/swarm/` nao foi entregue.
+data/sandbox/
+data/swarm/
+
+# `data/tutor.db` esta versionado (decisao acima), mas os sidecars do SQLite
+# NAO: `-wal`/`-shm` sao estado transitorio de uma conexao aberta, e um
+# `tutor.db.bak-<epoch>` e copia de seguranca local que `db.migrate` faz antes
+# de aplicar migration nova. Versionar qualquer um deles poe lixo mutavel ou
+# duplicata de ~5 MB no historico.
+data/tutor.db-wal
+data/tutor.db-shm
+data/tutor.db.bak-*
+
+# Modelos de ASR baixados localmente (faster-whisper / CTranslate2)
+models/
+*.bin.ct2
+.cache/huggingface/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+tutor.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# SO / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+.env

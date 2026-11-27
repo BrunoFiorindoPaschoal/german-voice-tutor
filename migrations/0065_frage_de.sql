@@ -1,0 +1,50 @@
+-- `bruno_facts` ganha `frage_de` — a MESMA informação de um fato provisório,
+-- já na forma de pergunta aberta. Acompanha o bump `dois_blocos` v8 -> v9
+-- (`migrations/0066`), e é a **primeira mudança de schema num bump desde o
+-- v4**.
+--
+-- ---------------------------------------------------------------------------
+-- O problema que isto conserta
+-- ---------------------------------------------------------------------------
+-- C-F4-6 é o desenho da seção de memória do prompt: **provisório se pergunta,
+-- confirmado se afirma**. A rodada r7 do swarm (2026-09-10) mediu a tutora
+-- QUEBRANDO isso, n=2 — sonda-d «Du läufst ja … gerne im Olympiapark» e
+-- sonda-e «Du sagtest vorhin, du bist nicht auf der Suche nach einer
+-- Werkstudentenstelle», as duas afirmando um fato provisório REAL
+-- (`bruno_facts` id 16 e id 7, conferidos) como certo, em vez de perguntar.
+--
+-- A quebra é por IMPULSO do modelo, não por pedido do aluno. A lição das
+-- rodadas 1-6 (PROMPT-CHANGELOG.md "Problemas estruturais conhecidos"): uma
+-- cláusula de resistência conserta regra que quebra sob pedido; NÃO conserta
+-- regra que quebra sozinha. Os dois instrumentos que dobram o modelo de forma
+-- confiável são a marca literal e a **remoção do input que habilita o
+-- comportamento**. E o input aqui é claro: `_gedaechtnis_de` entrega a frase
+-- afirmativa pronta («Er läuft sehr gerne im Olympiapark.») na lista, logo
+-- abaixo da prosa que diz «du behauptest davon nichts» — o modelo repete a
+-- frase que tem na mão.
+--
+-- ---------------------------------------------------------------------------
+-- Por que schema, e não um transform em tempo de render
+-- ---------------------------------------------------------------------------
+-- `fact_de` é um Aussagesatz em 3ª pessoa por contrato de extração
+-- (`extract.INSTRUCAO`, regra 3). Virar «Er läuft gern» -> «Läufst du noch
+-- gern?» exige morfologia alemã de verdade: inversão V2, verbos separáveis
+-- (`Er geht … in den Englischen Garten`), e sobretudo a negação — id 7,
+-- «Er ist nicht auf der Suche …» -> «Suchst du eigentlich eine …?», inverte o
+-- sentido. Uma heurística regex geraria alemão quebrado, e alemão quebrado no
+-- prompt é pior que o problema. Fazer certo é uma chamada LLM — que já
+-- acontece na extração. Então o texto interrogativo nasce lá e fica na
+-- coluna.
+--
+-- `frage_de` é NULLABLE: os fatos `confirmado` não usam (a tutora os AFIRMA,
+-- com `fact_de`), e um provisório sem `frage_de` cai no fallback declarativo
+-- em `_gedaechtnis_de` — degradado, não quebrado. O backfill dos 7 fatos que
+-- já existem é `scripts/backfill_frage_de.py` (dry-run é o default).
+--
+-- `ADD COLUMN` basta: a coluna é nullable-sem-default, os triggers
+-- (`trg_fato_nasce_provisorio`, `trg_promocao_so_em_sessao_posterior`) e o
+-- `UNIQUE (dominio, fact_key)` sobrevivem, e `v_memoria` (migration 0025)
+-- lista colunas explicitamente — não `SELECT *` —, então não enxerga a nova e
+-- não quebra. Nenhuma tabela filha referencia a coluna.
+
+ALTER TABLE bruno_facts ADD COLUMN frage_de TEXT;
